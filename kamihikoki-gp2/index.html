@@ -2,12 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>紙飛行機グランプリ2</title>
+<title>紙飛行機グランプリ</title>
 <meta name="description" content="ブラウザで遊べる3D紙飛行機ゲーム。輪と風をつないでゴールをめざし、ボスを倒してポータルの先へ。全6ステージ。">
-<meta property="og:title" content="紙飛行機グランプリ2 / Paper Plane Grand Prix 2">
+<meta property="og:title" content="紙飛行機グランプリ / Paper Plane Grand Prix">
 <meta property="og:description" content="ブラウザで遊べる3D紙飛行機ゲーム。A 3D paper plane game you can play in your browser. 日本語 / English / 中文 / हिन्दी">
 <meta property="og:type" content="website">
-<meta name="apple-mobile-web-app-title" content="紙飛行機GP2">
+<meta name="apple-mobile-web-app-title" content="紙飛行機GP">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -32,7 +32,7 @@ html[lang=hi] :is(h1,h2,.num){line-height:1.25}html[lang=hi] #dist .num{line-hei
 </head>
 <body>
 <canvas id="c" data-a="canvas" aria-label="紙飛行機の3D画面"></canvas>
-<div id="load" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#a9d8ec;z-index:9"><h1 style="font-size:36px" data-t="title">紙飛行機グランプリ2</h1><p id="loadt" data-t="load">紙を折っています…</p></div>
+<div id="load" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#a9d8ec;z-index:9"><h1 style="font-size:36px" data-t="title">紙飛行機グランプリ</h1><p id="loadt" data-t="load">紙を折っています…</p></div>
 
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;pointer-events:none}
@@ -62,7 +62,7 @@ html[lang=hi] :is(h1,h2,.num){line-height:1.25}html[lang=hi] #dist .num{line-hei
 @media (orientation:landscape) and (max-height:560px){#menu{align-items:flex-end;justify-content:flex-end}#menu header{position:absolute;left:0;top:0;width:calc(100% - 380px)}#panel{width:380px;max-height:100%;padding:8px 14px 10px}#stats{margin:4px 0 6px}#courses{margin-bottom:6px}#info{margin-bottom:8px}#arr{margin:-8px -14px 6px;padding-block:5px}}
 </style>
 <section id="menu" hidden>
-  <header><h1 data-t="titleB">紙飛行機<br>グランプリ2</h1><div style="display:grid;gap:8px;justify-items:end"><span class="chip" style="line-height:36px"><span id="tot" class="num">0</span> pt</span><button class="chip" id="bRec" data-t="records">記録帳</button><select class="chip" id="bLang" data-a="lang" aria-label="Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">中文</option><option value="hi" lang="hi">हिन्दी</option></select></div></header>
+  <header><h1 data-t="titleB">紙飛行機<br>グランプリ</h1><div style="display:grid;gap:8px;justify-items:end"><span class="chip" style="line-height:36px"><span id="tot" class="num">0</span> pt</span><button class="chip" id="bRec" data-t="records">記録帳</button><select class="chip" id="bLang" data-a="lang" aria-label="Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">中文</option><option value="hi" lang="hi">हिन्दी</option></select></div></header>
   <div id="panel" class="paper">
     <div id="arr" hidden></div>
     <div id="pick"><button id="pv" data-a="prevP" aria-label="前の機体">‹</button><div><h2 id="pn"></h2><p id="pd"></p></div><button id="nx" data-a="nextP" aria-label="次の機体">›</button></div>
@@ -158,8 +158,8 @@ html[lang=hi] :is(h1,h2,.num){line-height:1.25}html[lang=hi] #dist .num{line-hei
 /* ---------- ことば ---------- */
 /* 1行に [日本語, English, 简体中文, हिन्दी]。直訳ではなく、それぞれの言葉で書く */
 const LG=['ja','en','zh','hi'],TX={
- title:['紙飛行機グランプリ2','Paper Plane Grand Prix 2','纸飞机大奖赛2','पेपर प्लेन ग्रां प्री 2'],
- titleB:['紙飛行機<br>グランプリ2','Paper Plane<br>Grand Prix 2','纸飞机<br>大奖赛2','पेपर प्लेन<br>ग्रां प्री 2'],
+ title:['紙飛行機グランプリ','Paper Plane Grand Prix','纸飞机大奖赛','पेपर प्लेन ग्रां प्री'],
+ titleB:['紙飛行機<br>グランプリ','Paper Plane<br>Grand Prix','纸飞机<br>大奖赛','पेपर प्लेन<br>ग्रां प्री'],
  canvas:['紙飛行機の3D画面','3D view of the paper plane','纸飞机3D画面','पेपर प्लेन का 3D दृश्य'],
  load:['紙を折っています…','Folding the paper…','正在折纸…','कागज़ मोड़ा जा रहा है…'],
  noGL:['この端末では3D表示（WebGL）が使えないようです。','3D graphics (WebGL) aren’t available on this device.','此设备似乎无法显示3D画面（WebGL）。','इस डिवाइस पर 3D ग्राफ़िक्स (WebGL) नहीं चल पा रहे हैं।'],
