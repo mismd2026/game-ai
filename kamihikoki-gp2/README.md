@@ -1,8 +1,8 @@
 # 紙飛行機グランプリ2
 
-ブラウザで遊べる3D紙飛行機ゲームです。
+ブラウザで遊べる3D紙飛行機ゲームです。うちの子の発想を、Claudeと一緒に形にしました。
 
-A 3D paper plane game for your browser. Available in 日本語, English, 中文 and हिन्दी.
+Dreamed up by my kid, brought to life with Claude. A 3D paper plane game for your browser. Available in 日本語, English, 中文 and हिन्दी.
 
 **遊ぶ：** https://mismd2026.github.io/game-ai/kamihikoki-gp2/
 
