@@ -2,6 +2,8 @@
 
 ブラウザで遊べる3D紙飛行機ゲームです。
 
+A 3D paper plane game for your browser. Available in 日本語, English, 中文 and हिन्दी.
+
 **遊ぶ：** https://mismd2026.github.io/game-ai/kamihikoki-gp2/
 
 ## 遊び方
@@ -24,6 +26,15 @@
 | ロビーでジャンプ | ジャンプボタン | スペース |
 | 一時停止 | 右上のボタン | Esc / P |
 
+## 言語
+
+日本語、英語、中国語（簡体字）、ヒンディー語に対応しています。最初は端末の言語に合わせて表示し、タイトル画面の右上で切り替えられます。言語を指定したリンクも使えます。
+
+- [日本語](https://mismd2026.github.io/game-ai/kamihikoki-gp2/?lang=ja)
+- [English](https://mismd2026.github.io/game-ai/kamihikoki-gp2/?lang=en)
+- [中文](https://mismd2026.github.io/game-ai/kamihikoki-gp2/?lang=zh)
+- [हिन्दी](https://mismd2026.github.io/game-ai/kamihikoki-gp2/?lang=hi)
+
 ## 記録の保存
 
 記録は遊んでいるブラウザの中だけに保存されます。別の端末へ移すときや控えを取るときは、「記録帳」の一番下にある引き継ぎコードを使ってください。
@@ -32,5 +43,5 @@
 
 - HTML1ファイル（ビルド不要）
 - 3D描画：[Three.js](https://threejs.org/) r128（cdnjsから読み込み）
-- フォント：Google Fonts（Yusei Magic、Zen Maru Gothic）
+- フォント：Google Fonts（Yusei Magic、Zen Maru Gothic、ZCOOL KuaiLe、Noto Sans SC、Baloo 2、Hind）
 - AI（Claude）を使って制作

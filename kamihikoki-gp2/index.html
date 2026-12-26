@@ -4,38 +4,41 @@
 <meta charset="utf-8">
 <title>紙飛行機グランプリ2</title>
 <meta name="description" content="ブラウザで遊べる3D紙飛行機ゲーム。輪と風をつないでゴールをめざし、ボスを倒してポータルの先へ。全6ステージ。">
-<meta property="og:title" content="紙飛行機グランプリ2">
-<meta property="og:description" content="ブラウザで遊べる3D紙飛行機ゲーム。全6ステージ、ボス戦つき。">
+<meta property="og:title" content="紙飛行機グランプリ2 / Paper Plane Grand Prix 2">
+<meta property="og:description" content="ブラウザで遊べる3D紙飛行機ゲーム。A 3D paper plane game you can play in your browser. 日本語 / English / 中文 / हिन्दी">
 <meta property="og:type" content="website">
 <meta name="apple-mobile-web-app-title" content="紙飛行機GP2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light;--ink:#22304a;--paper:#fffdf6;--line:#d9d3c2;--red:#de3f2c;--sky:#2f8fc4;--fold:#efe9da}
+:root{--disp:"Yusei Magic",sans-serif;--body:"Zen Maru Gothic",sans-serif;color-scheme:light;--ink:#22304a;--paper:#fffdf6;--line:#d9d3c2;--red:#de3f2c;--sky:#2f8fc4;--fold:#efe9da}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:#a9d8ec;color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
-h1,h2,.num{font-family:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;font-weight:400;line-height:1.1;margin:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#a9d8ec;color:var(--ink);font:500 16px/1.5 var(--body);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+h1,h2,.num{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 [hidden]{display:none!important}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .paper{background:var(--paper);box-shadow:0 10px 30px #1b2a4433;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
 .paper::after{content:"";position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(45deg,#d5cdb8 50%,transparent 50%)}
-.go{background:var(--red);color:#fff;font-family:"Yusei Magic",sans-serif;font-size:22px;min-height:54px;width:100%;border-radius:10px;box-shadow:0 4px 0 #a62a1b}
+.go{background:var(--red);color:#fff;font-family:var(--disp);font-size:22px;min-height:54px;width:100%;border-radius:10px;box-shadow:0 4px 0 #a62a1b}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #a62a1b}
 .sub{background:var(--fold);border-radius:10px;padding:0 16px;font-weight:700;flex:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[lang=hi] :is(h1,h2,.num){line-height:1.25}html[lang=hi] #dist .num{line-height:1}html[lang=hi] #dist small{line-height:1.2}
+#bLang{appearance:none;-webkit-appearance:none;border:0;color:var(--ink);font:700 16px var(--body);min-height:44px;padding:0 32px 0 14px;cursor:pointer;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2322304a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center}
+#bLang:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="紙飛行機の3D画面"></canvas>
-<div id="load" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#a9d8ec;z-index:9"><h1 style="font-size:36px">紙飛行機グランプリ2</h1><p id="loadt">紙を折っています…</p></div>
+<canvas id="c" data-a="canvas" aria-label="紙飛行機の3D画面"></canvas>
+<div id="load" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#a9d8ec;z-index:9"><h1 style="font-size:36px" data-t="title">紙飛行機グランプリ2</h1><p id="loadt" data-t="load">紙を折っています…</p></div>
 
 <style>
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;pointer-events:none}
 #menu>*{pointer-events:auto}
 #menu header{width:100%;max-width:600px;padding:14px 16px 0;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
-#menu header button{pointer-events:auto}
+#menu header :is(button,select){pointer-events:auto}
 #menu h1{font-size:clamp(30px,8.4vw,44px);color:var(--paper);text-shadow:0 2px 0 #22304acc,0 0 14px #22304a88}
 .chip{background:var(--paper);border-radius:22px;padding:0 14px;font-weight:700;white-space:nowrap}
 #panel{position:relative;width:100%;max-width:600px;padding:14px 16px 16px}
@@ -50,24 +53,24 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #courses [aria-pressed=true]{border-color:var(--red);background:#fff}
 #courses small{display:block;font-size:13px;font-weight:500}
 #courses button:disabled{color:#5d6573;cursor:default}#courses button:disabled::before{filter:grayscale(1) opacity(.45)}
-#info{margin:0 0 12px;font-size:14px;line-height:1.4;text-align:center}#info b{font:400 18px "Yusei Magic",sans-serif;display:block}
-#arr{background:var(--red);color:#fff;margin:-14px -16px 12px;padding:9px 34px 9px 16px;font-size:14px;font-weight:700;line-height:1.4}#arr b{font:400 20px "Yusei Magic",sans-serif;display:block}
+#info{margin:0 0 12px;font-size:14px;line-height:1.4;text-align:center}#info b{font:400 18px var(--disp);display:block}
+#arr{background:var(--red);color:#fff;margin:-14px -16px 12px;padding:9px 34px 9px 16px;font-size:14px;font-weight:700;line-height:1.4}#arr b{font:400 20px var(--disp);display:block}
 #warp{position:fixed;inset:0;z-index:8;display:grid;place-content:center;text-align:center;color:#fff;clip-path:circle(0% at 50% 42%);transition:clip-path .55s ease-in;pointer-events:none;overflow:hidden}
 #warp.on{clip-path:circle(130% at 50% 42%);pointer-events:auto}
 #warp i{position:absolute;left:50%;top:42%;width:240vmax;height:240vmax;margin:-120vmax;border-radius:50%;animation:sw 5s linear infinite}@keyframes sw{to{transform:rotate(-360deg)}}
-#warp h2{position:relative;font-size:38px;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}#warp p{position:relative;margin:6px 0 0;font:400 22px "Yusei Magic",sans-serif;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
+#warp h2{position:relative;font-size:38px;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}#warp p{position:relative;margin:6px 0 0;font:400 22px var(--disp);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
 @media (orientation:landscape) and (max-height:560px){#menu{align-items:flex-end;justify-content:flex-end}#menu header{position:absolute;left:0;top:0;width:calc(100% - 380px)}#panel{width:380px;max-height:100%;padding:8px 14px 10px}#stats{margin:4px 0 6px}#courses{margin-bottom:6px}#info{margin-bottom:8px}#arr{margin:-8px -14px 6px;padding-block:5px}}
 </style>
 <section id="menu" hidden>
-  <header><h1>紙飛行機<br>グランプリ2</h1><div style="display:grid;gap:8px;justify-items:end"><span class="chip" style="line-height:36px"><span id="tot" class="num">0</span> pt</span><button class="chip" id="bRec">記録帳</button></div></header>
+  <header><h1 data-t="titleB">紙飛行機<br>グランプリ2</h1><div style="display:grid;gap:8px;justify-items:end"><span class="chip" style="line-height:36px"><span id="tot" class="num">0</span> pt</span><button class="chip" id="bRec" data-t="records">記録帳</button><select class="chip" id="bLang" data-a="lang" aria-label="Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="zh" lang="zh-Hans">中文</option><option value="hi" lang="hi">हिन्दी</option></select></div></header>
   <div id="panel" class="paper">
     <div id="arr" hidden></div>
-    <div id="pick"><button id="pv" aria-label="前の機体">‹</button><div><h2 id="pn"></h2><p id="pd"></p></div><button id="nx" aria-label="次の機体">›</button></div>
+    <div id="pick"><button id="pv" data-a="prevP" aria-label="前の機体">‹</button><div><h2 id="pn"></h2><p id="pd"></p></div><button id="nx" data-a="nextP" aria-label="次の機体">›</button></div>
     <div id="stats"></div>
     <div id="courses"></div>
     <p id="info"></p>
     <button class="sub" id="bLob" style="width:100%;margin-bottom:10px" hidden></button>
-    <button class="go" id="bGo">とばす</button>
+    <button class="go" id="bGo" data-t="fly">とばす</button>
   </div>
 </section>
 
@@ -80,9 +83,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #bar{position:absolute;left:16px;right:16px;top:92px;height:8px;border-radius:4px;background:#ffffff77}
 #bar b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);border-radius:4px}
 #bar i{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink)}
-#msg{position:absolute;left:0;right:0;top:20%;text-align:center;font:400 32px "Yusei Magic",sans-serif;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+#msg{position:absolute;left:0;right:0;top:20%;text-align:center;font:400 32px var(--disp);color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
 #msg.on{animation:pop 1.3s both}@keyframes pop{0%{transform:scale(.5);opacity:0}15%{transform:scale(1.12);opacity:1}25%{transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-#boss{position:absolute;left:16px;right:16px;top:86px;color:#fff;font:400 19px/1.2 "Yusei Magic",sans-serif;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;display:flex;flex-wrap:wrap;justify-content:space-between}
+#boss{position:absolute;left:16px;right:16px;top:86px;color:#fff;font:400 19px/1.2 var(--disp);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;display:flex;flex-wrap:wrap;justify-content:space-between}
 #boss div{flex:0 0 100%;height:16px;margin-top:5px;border:3px solid var(--ink);border-radius:8px;background:#fffdf6;overflow:hidden}#boss div b{display:block;height:100%;width:100%;background:var(--red);transition:width .25s}
 #arrow{position:absolute;left:0;top:0;width:0;height:0;margin:-17px;border:17px solid transparent;border-left:26px solid #ffe14d;filter:drop-shadow(0 0 2px #22304a) drop-shadow(0 0 2px #22304a)}
 #stick{position:absolute;width:110px;height:110px;margin:-55px;border:3px solid #ffffffaa;border-radius:50%}
@@ -95,12 +98,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 </style>
 <section id="hud" hidden>
   <div id="dist"><div><span class="num" id="cm">0</span><span> cm</span></div><small id="alt"></small></div>
-  <div id="rt"><span class="chip" style="line-height:44px"><span class="num" id="pt">0</span> pt</span><button class="chip" id="bPause" aria-label="一時停止">❚❚</button></div>
+  <div id="rt"><span class="chip" style="line-height:44px"><span class="num" id="pt">0</span> pt</span><button class="chip" id="bPause" data-a="pauseA" aria-label="一時停止">❚❚</button></div>
   <div id="bar"><b></b><i hidden></i></div>
   <div id="boss" hidden><span></span><span></span><div><b></b></div></div><div id="arrow" hidden></div>
   <div id="msg" role="status"></div>
   <div id="stick" hidden><b></b></div>
-  <div id="aim" hidden><div class="paper"><h2 style="font-size:20px">赤いところで投げよう</h2><div id="gauge"><b></b></div><button class="go" id="bThrow">投げる</button><p style="margin-top:10px">ドラッグで操縦し、輪と風をつなごう。<br>ゴールまで飛ぶとポータルが開きます。</p></div></div>
+  <div id="aim" hidden><div class="paper"><h2 style="font-size:20px" data-t="aimT">赤いところで投げよう</h2><div id="gauge"><b></b></div><button class="go" id="bThrow" data-t="throw">投げる</button><p style="margin-top:10px" data-t="aimP">ドラッグで操縦し、輪と風をつなごう。<br>ゴールまで飛ぶとポータルが開きます。</p></div></div>
 </section>
 
 <style>
@@ -109,32 +112,32 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 .row{display:flex;gap:10px;margin-top:10px}
 #res .big{font-size:62px;text-align:center;color:var(--red)}#res .big span{font-size:24px}
 #res dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 14px;font-size:15px}#res dd{margin:0;font-weight:700;text-align:right}
-#stamp{position:absolute;right:16px;top:44px;border:4px solid var(--red);color:var(--red);border-radius:50%;width:78px;height:78px;display:grid;place-content:center;text-align:center;font:400 18px/1.1 "Yusei Magic",sans-serif;transform:rotate(-14deg)}
-#rec ol{margin:4px 0 14px;padding:0;list-style:none}#rec li{display:grid;grid-template-columns:18px 62px minmax(0,1fr) auto;gap:6px;border-bottom:1px solid var(--line);padding:5px 0;font-size:14px;align-items:baseline}#rec li b{font:400 18px "Yusei Magic",sans-serif}
+#stamp{position:absolute;right:16px;top:44px;border:4px solid var(--red);color:var(--red);border-radius:50%;width:78px;height:78px;display:grid;place-content:center;text-align:center;font:400 18px/1.1 var(--disp);transform:rotate(-14deg)}
+#rec ol{margin:4px 0 14px;padding:0;list-style:none}#rec li{display:grid;grid-template-columns:18px 62px minmax(0,1fr) auto;gap:6px;border-bottom:1px solid var(--line);padding:5px 0;font-size:14px;align-items:baseline}#rec li b{font:400 18px var(--disp)}
 #rec h3{margin:0;font-size:16px}
 #mv{border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px}#mv p{margin:2px 0 8px;font-size:13px}#mv button{width:100%}#mvm{min-height:20px;font-weight:700;margin:8px 0 0!important}
 #code{display:block;width:100%;margin:8px 0;padding:8px;font:500 16px/1.35 ui-monospace,monospace;color:inherit;background:#fff;border:1px solid #8a8574;border-radius:8px;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text;touch-action:pan-y}
-#finl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 12px;text-align:left;font-size:15px;margin-bottom:16px}#finl b{font:400 17px "Yusei Magic",sans-serif;text-align:right}
+#finl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px 12px;text-align:left;font-size:15px;margin-bottom:16px}#finl b{font:400 17px var(--disp);text-align:right}
 </style>
-<section id="res" class="dlg" hidden><div class="paper"><h2 id="rh" style="font-size:22px"></h2><div id="stamp">自己<br>ベスト</div><div class="big num" style="margin-top:34px"><b id="rc" style="font-weight:400"></b><span> cm</span></div><dl id="rd"></dl><button class="go" id="bAgain">もう一度とばす</button><button class="sub" id="bFirst" style="width:100%;margin-top:10px">ロビーで武器をかえる</button><div class="row"><button class="sub" id="bMenu">機体・ステージ</button><button class="sub" id="bRec2">記録帳</button></div></div></section>
-<section id="pau" class="dlg" hidden><div class="paper"><h2 style="font-size:24px;margin-bottom:14px">一時停止</h2><button class="go" id="bRes">つづける</button><div class="row"><button class="sub" id="bRetry">やり直す</button><button class="sub" id="bQuit">やめる</button></div><div class="row"><button class="sub" id="bSnd"></button><button class="sub" id="bInv"></button></div></div></section>
-<section id="rec" class="dlg" hidden><div class="paper"><h2 style="font-size:24px;margin-bottom:12px">飛行記録帳</h2><div id="rl"></div><p id="sv" style="font-size:13px;margin:0 0 12px"></p><div id="mv"><h3>引き継ぎコード</h3><p>別の端末やブラウザへ記録を移せます。消えたときの控えにもなります。</p><button class="sub" id="bOut">コードを作ってコピー</button><textarea id="code" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="引き継ぎコード" placeholder="ここにコードを貼り付け"></textarea><button class="sub" id="bIn">コードを読み込む</button><p id="mvm" role="status"></p></div><button class="go" id="bClose">とじる</button></div></section>
+<section id="res" class="dlg" hidden><div class="paper"><h2 id="rh" style="font-size:22px"></h2><div id="stamp" data-t="stamp">自己<br>ベスト</div><div class="big num" style="margin-top:34px"><b id="rc" style="font-weight:400"></b><span> cm</span></div><dl id="rd"></dl><button class="go" id="bAgain" data-t="again">もう一度とばす</button><button class="sub" id="bFirst" style="width:100%;margin-top:10px" data-t="swap">ロビーで武器をかえる</button><div class="row"><button class="sub" id="bMenu" data-t="toMenu">機体・ステージ</button><button class="sub" id="bRec2" data-t="records">記録帳</button></div></div></section>
+<section id="pau" class="dlg" hidden><div class="paper"><h2 style="font-size:24px;margin-bottom:14px" data-t="paused">一時停止</h2><button class="go" id="bRes" data-t="cont">つづける</button><div class="row"><button class="sub" id="bRetry" data-t="retry">やり直す</button><button class="sub" id="bQuit" data-t="quit">やめる</button></div><div class="row"><button class="sub" id="bSnd"></button><button class="sub" id="bInv"></button></div></div></section>
+<section id="rec" class="dlg" hidden><div class="paper"><h2 style="font-size:24px;margin-bottom:12px" data-t="recTitle">飛行記録帳</h2><div id="rl"></div><p id="sv" style="font-size:13px;margin:0 0 12px"></p><div id="mv"><h3 data-t="mvT">引き継ぎコード</h3><p data-t="mvP">別の端末やブラウザへ記録を移せます。消えたときの控えにもなります。</p><button class="sub" id="bOut" data-t="mvOut">コードを作ってコピー</button><textarea id="code" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" data-a="mvT" aria-label="引き継ぎコード" placeholder="ここにコードを貼り付け"></textarea><button class="sub" id="bIn" data-t="mvIn">コードを読み込む</button><p id="mvm" role="status"></p></div><button class="go" id="bClose" data-t="close">とじる</button></div></section>
 
 <style>
 #shop li{display:grid;grid-template-columns:44px minmax(0,1fr) 104px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}#shop ul{list-style:none;margin:8px 0 14px;padding:0}
-#shop svg{width:44px;height:44px;display:block}#shop li b{font:400 18px "Yusei Magic",sans-serif}#shop li p{margin:0;font-size:13px;line-height:1.35}
+#shop svg{width:44px;height:44px;display:block}#shop li b{font:400 18px var(--disp)}#shop li p{margin:0;font-size:13px;line-height:1.35}
 #shop li button{border-radius:10px;background:var(--fold);font-weight:700;font-size:14px;line-height:1.25;padding:4px}#shop li button.buy{background:var(--red);color:#fff}#shop li button.on{background:var(--ink);color:#fff}#shop li button:disabled{color:#5d6573;cursor:default}
 </style>
-<section id="shop" class="dlg" hidden><div class="paper"><h2 style="font-size:24px">武器</h2><p style="margin:6px 0 0;font-size:14px">弱点をくぐると自動で発射します。<br>使えるポイント：<b id="wal"></b> pt</p><ul id="shl"></ul><button class="go" id="bShopX">とじる</button></div></section>
+<section id="shop" class="dlg" hidden><div class="paper"><h2 style="font-size:24px" data-t="weapons">武器</h2><p style="margin:6px 0 0;font-size:14px"><span data-t="shopP">弱点をくぐると自動で発射します。<br>使えるポイント：</span><b id="wal"></b> pt</p><ul id="shl"></ul><button class="go" id="bShopX" data-t="close">とじる</button></div></section>
 <style>
 .dlg{z-index:3}
 #lob{position:fixed;inset:0;pointer-events:none}#lob button{pointer-events:auto}
 #lob header{position:absolute;left:14px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:#fff}
-#lob .chip{color:var(--ink)}#lob h2{font-size:30px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}#lob header p{margin:4px 0 0;font:400 17px/1.3 "Yusei Magic",sans-serif;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+#lob .chip{color:var(--ink)}#lob h2{font-size:30px;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}#lob header p{margin:4px 0 0;font:400 17px/1.3 var(--disp);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
 #lob header>div+div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:0 0 auto;max-width:190px}
 #lfoot{position:absolute;left:0;right:0;bottom:max(16px,2.5vh);margin:auto;max-width:460px;padding:0 14px}
 #wc{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 108px;gap:10px;align-items:center;padding:10px 14px;margin-bottom:12px;clip-path:none;border-radius:12px;pointer-events:auto}#wc::after{display:none}
-#wc svg{width:44px;height:44px;display:block}#wc b{font:400 19px "Yusei Magic",sans-serif}#wc p{margin:0;font-size:13px;line-height:1.35}
+#wc svg{width:44px;height:44px;display:block}#wc b{font:400 19px var(--disp)}#wc p{margin:0;font-size:13px;line-height:1.35}
 #wc button{border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;line-height:1.25;min-height:48px}#wc button:disabled{background:var(--fold);color:#5d6573;cursor:default}
 #lhint{color:#fff;font-size:14px;font-weight:700;text-align:center;margin:0 84px 14px 0;padding:7px 12px;border-radius:12px;background:#22304acc;line-height:1.4}
 #bJump{position:absolute;right:16px;bottom:calc(100% + 14px);width:68px;height:68px;border-radius:50%;background:#fffdf6;border:3px solid var(--ink)!important;font-weight:700;font-size:13px}
@@ -142,16 +145,108 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 @media (orientation:landscape) and (max-height:560px){#lfoot{margin:0 auto;bottom:10px}#lhint{margin-bottom:8px}}
 </style>
 <section id="lob" hidden>
-  <header><div><h2>ロビー</h2><p id="lt"></p></div><div><span class="chip" style="line-height:44px"><span class="num" id="lp">0</span> pt</span><button class="chip" id="bLP" aria-label="一時停止">❚❚</button><button class="chip" id="bShop">武器一覧</button></div></header>
+  <header><div><h2 data-t="lobby">ロビー</h2><p id="lt"></p></div><div><span class="chip" style="line-height:44px"><span class="num" id="lp">0</span> pt</span><button class="chip" id="bLP" data-a="pauseA" aria-label="一時停止">❚❚</button><button class="chip" id="bShop" data-t="wlist">武器一覧</button></div></header>
   <div class="st" id="lst" hidden><b></b></div>
-  <div id="lfoot"><button id="bJump">ジャンプ</button><p id="lhint"></p><div id="wc" class="paper" hidden></div><button class="go" id="bBoss">BOSSへいく</button></div>
+  <div id="lfoot"><button id="bJump" data-t="jump">ジャンプ</button><p id="lhint"></p><div id="wc" class="paper" hidden></div><button class="go" id="bBoss" data-t="goBoss">BOSSへいく</button></div>
 </section>
-<section id="fin" class="dlg" hidden><div class="paper" style="text-align:center"><h2 style="font-size:30px;color:var(--red)">全ステージ制覇！</h2><p style="margin:8px 0 14px">子ども部屋から月まで、飛びきりました。</p><div id="finl"></div><button class="go" id="bHome">ステージを選んで飛ぶ</button></div></section>
+<section id="fin" class="dlg" hidden><div class="paper" style="text-align:center"><h2 style="font-size:30px;color:var(--red)" data-t="finT">全ステージ制覇！</h2><p style="margin:8px 0 14px" data-t="finP">子ども部屋から月まで、飛びきりました。</p><div id="finl"></div><button class="go" id="bHome" data-t="finB">ステージを選んで飛ぶ</button></div></section>
 <div id="warp" aria-live="polite"><i></i><h2></h2><p></p></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
+/* ---------- ことば ---------- */
+/* 1行に [日本語, English, 简体中文, हिन्दी]。直訳ではなく、それぞれの言葉で書く */
+const LG=['ja','en','zh','hi'],TX={
+ title:['紙飛行機グランプリ2','Paper Plane Grand Prix 2','纸飞机大奖赛2','पेपर प्लेन ग्रां प्री 2'],
+ titleB:['紙飛行機<br>グランプリ2','Paper Plane<br>Grand Prix 2','纸飞机<br>大奖赛2','पेपर प्लेन<br>ग्रां प्री 2'],
+ canvas:['紙飛行機の3D画面','3D view of the paper plane','纸飞机3D画面','पेपर प्लेन का 3D दृश्य'],
+ load:['紙を折っています…','Folding the paper…','正在折纸…','कागज़ मोड़ा जा रहा है…'],
+ noGL:['この端末では3D表示（WebGL）が使えないようです。','3D graphics (WebGL) aren’t available on this device.','此设备似乎无法显示3D画面（WebGL）。','इस डिवाइस पर 3D ग्राफ़िक्स (WebGL) नहीं चल पा रहे हैं।'],
+ no3:['3Dライブラリを読み込めませんでした。通信を確認して開き直してください。','Couldn’t load the 3D library. Check your connection and reload the page.','3D组件加载失败。请检查网络后重新打开。','3D लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचकर पेज दोबारा खोलें।'],
+ lang:['ことば','Language','语言','भाषा'],
+ records:['記録帳','Records','飞行记录','रिकॉर्ड'],recTitle:['飛行記録帳','Flight Records','飞行记录','उड़ान के रिकॉर्ड'],
+ prevP:['前の機体','Previous plane','上一架','पिछला प्लेन'],nextP:['次の機体','Next plane','下一架','अगला प्लेन'],
+ fly:['とばす','Fly','起飞','उड़ाएँ'],lockedP:['まだ使えません','Locked','尚未解锁','अभी लॉक है'],
+ paused:['一時停止','Paused','暂停','गेम रुका है'],pauseA:['一時停止','Pause','暂停','रोकें'],
+ aimT:['赤いところで投げよう','Throw in the red zone!','指针到红色区域时出手！','लाल हिस्से पर फेंकें!'],throw:['投げる','Throw','投出','फेंकें'],
+ aimP:['ドラッグで操縦し、輪と風をつなごう。<br>ゴールまで飛ぶとポータルが開きます。','Drag to steer. Chain rings and wind to go farther.<br>Reach the goal and a portal opens.','拖动屏幕操控，连续穿过光圈、乘上气流。<br>飞到终点，传送门就会打开。','ड्रैग करके मोड़ें। छल्लों और हवा के सहारे दूर तक उड़ें।<br>गोल तक पहुँचते ही पोर्टल खुलेगा।'],
+ stamp:['自己<br>ベスト','New<br>best','新<br>纪录','नया<br>बेस्ट'],
+ again:['もう一度とばす','Fly again','再飞一次','फिर से उड़ाएँ'],reBoss:['ボスから再挑戦','Retry the boss','再战首领','बॉस से फिर भिड़ें'],
+ swap:['ロビーで武器をかえる','Change weapon in the lobby','回大厅换武器','लॉबी में हथियार बदलें'],toMenu:['機体・ステージ','Planes & stages','飞机与关卡','प्लेन और स्टेज'],
+ cont:['つづける','Resume','继续','जारी रखें'],retry:['やり直す','Restart','重新开始','फिर से शुरू'],quit:['やめる','Quit','退出','बाहर जाएँ'],close:['とじる','Close','关闭','बंद करें'],
+ sndOn:['音：あり','Sound: On','声音：开','आवाज़: चालू'],sndOff:['音：なし','Sound: Off','声音：关','आवाज़: बंद'],
+ invN:['上下：標準','Up/down: Normal','上下：正常','ऊपर-नीचे: सामान्य'],invR:['上下：反転','Up/down: Inverted','上下：反转','ऊपर-नीचे: उल्टा'],
+ mvT:['引き継ぎコード','Transfer code','存档转移码','ट्रांसफ़र कोड'],
+ mvP:['別の端末やブラウザへ記録を移せます。消えたときの控えにもなります。','Move your progress to another device or browser, or keep the code as a backup.','可以把进度转移到其他设备或浏览器，也能当作备份。','अपनी प्रगति दूसरे डिवाइस या ब्राउज़र पर ले जाएँ, या कोड को बैकअप की तरह रखें।'],
+ mvOut:['コードを作ってコピー','Create and copy code','生成并复制','कोड बनाकर कॉपी करें'],mvIn:['コードを読み込む','Load code','读取转移码','कोड लोड करें'],
+ mvPh:['ここにコードを貼り付け','Paste a code here','在此粘贴转移码','कोड यहाँ पेस्ट करें'],
+ mvOk:['コピーしました。メモ帳などに保存してください。','Copied. Save it somewhere safe, like a notes app.','已复制。请保存到备忘录等地方。','कॉपी हो गया। इसे नोट्स जैसी सुरक्षित जगह पर रखें।'],
+ mvNg:['コピーできませんでした。上の文字を長押しして、全部コピーしてください。','Couldn’t copy automatically. Select all of the text above and copy it.','未能自动复制。请长按上方文字，全选后复制。','अपने आप कॉपी नहीं हुआ। ऊपर का पूरा टेक्स्ट चुनकर कॉपी करें।'],
+ mvNo:['先にコードを貼り付けてください。','Paste a code first.','请先粘贴转移码。','पहले कोड पेस्ट करें।'],
+ mvBad:['コードが正しくありません。途中で切れていないか確かめてください。','That code isn’t valid. Make sure you copied all of it.','转移码不正确。请确认是否复制完整。','यह कोड सही नहीं है। देख लें कि पूरा कोड कॉपी हुआ है।'],
+ mvDone:['読み込みました。良いほうの記録を残しています。','Loaded. Your best results from both were kept.','读取完成，已保留两边较好的成绩。','लोड हो गया। दोनों में से बेहतर रिकॉर्ड रखे गए हैं।'],
+ weapons:['武器','Weapons','武器','हथियार'],shopP:['弱点をくぐると自動で発射します。<br>使えるポイント：','Fires automatically when you fly through a weak point.<br>Points to spend: ','穿过弱点时会自动发射。<br>可用积分：','कमज़ोर निशाने से गुज़रते ही अपने आप वार होता है।<br>खर्च करने लायक पॉइंट: '],
+ lobby:['ロビー','Lobby','大厅','लॉबी'],lobbyS:['ボス戦の準備をしよう','Get ready for the boss','为首领战做好准备','बॉस से लड़ने की तैयारी करें'],wlist:['武器一覧','All weapons','武器一览','सभी हथियार'],
+ jump:['ジャンプ','Jump','跳跃','कूदें'],goBoss:['BOSSへいく','Fight the boss','挑战首领','बॉस से लड़ें'],
+ nextUp:['つぎの相手<br>{0}（体力{1}）','Next up<br>{0} (HP {1})','下一个对手<br>{0}（体力{1}）','अगला मुकाबला<br>{0} (HP {1})'],
+ hintT:['左側をドラッグで歩く、右側で見まわす','Drag the left side to walk, the right side to look around','拖动左侧行走，拖动右侧环顾四周','चलने के लिए बाईं ओर, देखने के लिए दाईं ओर ड्रैग करें'],
+ hintK:['矢印かWASDで歩く、スペースでジャンプ、ドラッグで見まわす','Arrows or WASD to walk, Space to jump, drag to look around','方向键或WASD行走，空格键跳跃，拖动鼠标环顾四周','चलने के लिए ऐरो या WASD, कूदने के लिए Space, देखने के लिए ड्रैग'],
+ toBoss:['の世界へ','Entering the boss’s world','进入首领的世界','की दुनिया में प्रवेश'],
+ finT:['全ステージ制覇！','All stages cleared!','全部关卡通关！','सभी स्टेज पूरे!'],finP:['子ども部屋から月まで、飛びきりました。','From a kid’s bedroom all the way to the Moon.','从儿童房一路飞到了月球。','बच्चों के कमरे से चाँद तक का सफ़र पूरा हुआ।'],finB:['ステージを選んで飛ぶ','Pick a stage and fly','选择关卡继续飞','स्टेज चुनकर उड़ें'],
+ toEnd:['旅のおわりへ','Journey’s end','旅程的终点','सफ़र का अंत'],stage:['ステージ {0}','Stage {0}','第{0}关','स्टेज {0}'],
+ gate:['{0}m ゴール','{0}m GOAL','{0}m 终点','{0}m गोल'],
+ on:['装備中','Equipped','已装备','लगा हुआ है'],equip:['装備する','Equip','装备','लगाएँ'],pow:['攻撃力 {0}回分','Power ×{0}','攻击力 ×{0}','ताकत ×{0}'],
+ buy:['{0} pt<br>で買う','Buy<br>{0} pt','购买<br>{0} pt','खरीदें<br>{0} pt'],short:['{0} pt<br>あと{1}','{0} pt<br>{1} short','{0} pt<br>还差{1}','{0} pt<br>{1} कम हैं'],
+ appear:['{0} 登場！','{0} appears!','{0}登场！','{0} आ गया!'],weak:['光る輪が弱点！','Hit the glowing rings!','发光的圆环就是弱点！','चमकते छल्ले ही कमज़ोरी हैं!'],
+ lives:['復帰','Saves','复活','बचाव'],beat:['撃破！ +{0}pt +{1}m','Defeated! +{0}pt +{1}m','击破！+{0}pt +{1}m','हरा दिया! +{0}pt +{1}m'],hit:['ヒット！','Hit!','命中！','सही निशाना!'],shotN:['{0}！','{0}!','{0}！','{0}!'],
+ goal:['ゴール！','Goal!','到达终点！','गोल!'],slideG:['すべりこみゴール！','Slid into the goal!','滑进终点！','फिसलकर गोल तक!'],portal:['ポータルが開いた！','The portal is open!','传送门打开了！','पोर्टल खुल गया!'],
+ nice:['ナイススロー！','Nice throw!','投得漂亮！','शानदार थ्रो!'],up:['上昇気流！','Updraft!','上升气流！','ऊपर उठती हवा!'],tail:['追い風！','Tailwind!','顺风！','पीछे से हवा!'],head:['向かい風！','Headwind!','逆风！','सामने से हवा!'],side:['横風！','Crosswind!','侧风！','बगल से हवा!'],
+ bump:['コツン！','Bonk!','咚！','ठक!'],dash:['ダッシュ！ {0}つなぎ','Boost! Chain {0}','冲刺！{0}连','बूस्ट! {0} की चेन'],float:['ふわり… {0}つなぎ','Floating… Chain {0}','轻轻飘起…{0}连','हल्की उड़ान… {0} की चेन'],crane:['金の折り鶴 +150','Golden crane +150','金色千纸鹤 +150','सुनहरा सारस +150'],save:['ふんばった！','Saved!','稳住了！','बच गए!'],
+ total:['合計スコア','Total score','总分','कुल स्कोर'],sec:['{0} 秒','{0} s','{0} 秒','{0} से.'],
+ resT:['ステージ{0} {1}：{2}','Stage {0}: {1} · {2}','第{0}关 {1}：{2}','स्टेज {0}: {1} · {2}'],
+ left:['残り {0}%','{0}% left','剩余 {0}%','{0}% बाकी'],toGoal:['ゴールまで','To the goal','距离终点','गोल तक'],leftM:['あと {0} m','{0} m','还有 {0} m','{0} m बाकी'],
+ gotPt:['もらったポイント','Points earned','获得积分','मिले पॉइंट'],score:['スコア','Score','得分','स्कोर'],best:['自己ベスト','Personal best','个人最佳','आपका बेस्ट'],wal:['使えるポイント','Points to spend','可用积分','खर्च करने लायक पॉइंट'],newP:['新しい機体','New plane','新飞机','नया प्लेन'],unl:['「{0}」が解放','{0} unlocked','解锁“{0}”','{0} अनलॉक'],
+ resume:['ロビーから再開（BOSS {0}）','Back to the lobby (boss: {0})','返回大厅（首领：{0}）','लॉबी से जारी रखें (बॉस: {0})'],
+ needPt:['累計であと {0} pt 集めると使えます','Earn {0} more pt to unlock','再累计获得 {0} pt 即可解锁','अनलॉक के लिए {0} pt और जुटाएँ'],
+ st0:['速さ','Speed','速度','रफ़्तार'],st1:['浮く力','Lift','浮力','लिफ़्ट'],st2:['小回り','Turning','灵活','मोड़'],st3:['風つよさ','Stability','抗风','स्थिरता'],
+ cLock:['まだ行けません','Locked','尚未解锁','लॉक है'],cClear:['クリア済み','Cleared','已通关','पूरा हुआ'],cBest:['最高 {0} m','Best {0} m','最远 {0} m','बेस्ट {0} m'],cTry:['挑戦できます','Ready to try','可以挑战','खेलने को तैयार'],
+ info:['<b>ステージ{0}　ゴール {1}m</b>BOSS：{2}','<b>Stage {0} · Goal {1}m</b>Boss: {2}','<b>第{0}关　终点 {1}m</b>首领：{2}','<b>स्टेज {0} · गोल {1}m</b>बॉस: {2}'],
+ clr:['<b>ステージ{0} クリア！</b>スコア {1}{2}','<b>Stage {0} cleared!</b>Score {1}{2}','<b>第{0}关 通关！</b>得分 {1}{2}','<b>स्टेज {0} पूरा!</b>स्कोर {1}{2}'],hi:['（最高！）',' (new best!)','（新高！）',' (नया बेस्ट!)'],
+ brk:['ポイント {0}＋飛距離 {1}m {2}＋タイム {3}秒 {4}','Points {0} + distance {1}m {2} + time {3}s {4}','积分 {0}＋距离 {1}m {2}＋时间 {3}秒 {4}','पॉइंट {0} + दूरी {1}m {2} + समय {3} से. {4}'],
+ newP2:['新しい機体「{0}」','New plane: {0}','新飞机“{0}”','नया प्लेन: {0}'],pickN:['次に飛ばす機体を選んでください','Choose a plane for the next stage','请选择下一关的飞机','अगले स्टेज के लिए प्लेन चुनें'],
+ recP:['ポイント＋飛距離＋タイム。各ステージの最高の合計です。','Points + distance + time. This adds up your best run on each stage.','积分＋距离＋时间，由各关最高分相加而成。','पॉइंट + दूरी + समय। हर स्टेज के सबसे अच्छे स्कोर का जोड़।'],notClr:['未クリア','not cleared','未通关','अधूरा'],noRec:['まだ飛ばしていません','No flights yet','还没有飞行记录','अभी तक कोई उड़ान नहीं'],
+ svA:['記録はあなたのアカウントに保存され、別の端末でも続きから遊べます。','Progress is saved to your account, so you can continue on any device.','进度已保存到你的账号，换设备也能继续玩。','प्रगति आपके अकाउंट में सेव होती है, इसलिए किसी भी डिवाइस पर आगे खेल सकते हैं।'],svB:['記録はこの端末のブラウザに保存されています。','Progress is saved in this browser.','进度保存在此浏览器中。','प्रगति इसी ब्राउज़र में सेव है।'],
+ hAim:['ステージ{0} {1}','Stage {0}: {1}','第{0}关 {1}','स्टेज {0}: {1}'],hBoss:['計測停止中　{0}秒　高さ {1} cm','Distance paused · {0} s · height {1} cm','距离暂停计算　{0}秒　高度 {1} cm','दूरी की गिनती रुकी है · {0} से. · ऊँचाई {1} cm'],hGoal:['{0}秒　高さ {1} cm','{0} s · height {1} cm','{0}秒　高度 {1} cm','{0} से. · ऊँचाई {1} cm'],hFly:['ゴールまで {0} m　高さ {1} cm','{0} m to goal · height {1} cm','距终点 {0} m　高度 {1} cm','गोल तक {0} m · ऊँचाई {1} cm']
+},NM={
+ dart:[['やり','まっすぐ速い、定番の一機。'],['Dart','The classic. Fast and straight.'],['标枪','又直又快的经典款。'],['तीर','तेज़ और सीधी उड़ान वाला क्लासिक प्लेन।']],
+ heso:[['おへそ','大きな翼でふわりと長く浮く。'],['Glider','Broad wings that keep it floating.'],['滑翔机','宽大的机翼，飘得又稳又久。'],['ग्लाइडर','चौड़े पंख, देर तक हवा में तैरता है।']],
+ tsubame:[['つばめ','小回りが得意。カーブで差がつく。'],['Swallow','Nimble. Pulls ahead in the turns.'],['燕子','转弯灵活，弯道见分晓。'],['अबाबील','फुर्तीला। मोड़ों पर सबसे आगे।']],
+ ika:[['いか','突風が来てもぶれにくい安定型。'],['Squid','Rock steady, even in strong gusts.'],['乌贼','稳定型，遇上强风也不容易偏。'],['स्क्विड','तेज़ झोंकों में भी डगमगाता नहीं।']],
+ nagare:[['ながれ星','金の折り紙。とにかく速い。'],['Shooting Star','Folded from gold paper. Seriously fast.'],['流星','金色折纸，就是一个快。'],['टूटता तारा','सुनहरे कागज़ से बना। बेहद तेज़।']],
+ tsuru:[['おりづる','羽ばたかないのに、なぜか落ちない。'],['Paper Crane','Never flaps, yet somehow stays up.'],['千纸鹤','明明不扇翅膀，却怎么也掉不下来。'],['कागज़ी सारस','पंख नहीं फड़फड़ाता, फिर भी गिरता नहीं।']],
+ room:[['子ども部屋','まずは肩ならし。どの機体でも大丈夫。','つみきロボ'],['Kid’s Bedroom','A gentle warm-up. Any plane will do.','Block Bot'],['儿童房','先热热身，用哪架飞机都行。','积木机器人'],['बच्चों का कमरा','शुरुआत आसान है। कोई भी प्लेन चलेगा।','ब्लॉक रोबोट']],
+ trek:[['森のトレッキング','木をよけて進む森。小回りのきく機体が有利。','きのこ大王'],['Forest Trail','Weave between the trees. Nimble planes shine here.','Mushroom King'],['森林小径','在树木间穿行，灵活的飞机更有利。','蘑菇大王'],['जंगल की पगडंडी','पेड़ों से बचकर निकलें। फुर्तीला प्लेन बेहतर रहेगा।','मशरूम राजा']],
+ canyon:[['赤い渓谷','横風が多い谷。風に強い機体が安心。','岩のゴーレム'],['Red Canyon','Crosswinds are common. Bring a stable plane.','Rock Golem'],['红色峡谷','峡谷里侧风很多，选抗风的飞机更安心。','岩石巨人'],['लाल घाटी','यहाँ बगल से हवा चलती है। स्थिर प्लेन चुनें।','पत्थर का दानव']],
+ cloud:[['夕ぐれ雲の上','長く飛ぶ空の道。よく浮く機体で粘ろう。','かみなり雲'],['Above the Sunset Clouds','A long road in the sky. Lift will carry you.','Thundercloud'],['暮色云海','漫长的空中之路，选浮力好的飞机撑到最后。','雷云'],['शाम के बादलों के पार','आसमान का लंबा रास्ता। ज़्यादा लिफ़्ट वाला प्लेन चुनें।','गरजता बादल']],
+ ice:[['オーロラの氷原','向かい風が吹く氷原。速い機体で切りこもう。','氷の竜'],['Aurora Ice Field','Headwinds sweep the ice. Cut through with speed.','Ice Dragon'],['极光冰原','冰原上逆风呼啸，用速度快的飞机冲过去。','冰龙'],['ऑरोरा का बर्फ़ीला मैदान','सामने से हवा आती है। तेज़ प्लेन से चीरकर निकलें।','बर्फ़ीला ड्रैगन']],
+ moon:[['月のうら側','重力が軽く、ゆっくり落ちる。最長の100m。','宇宙ダコ'],['Far Side of the Moon','Low gravity, slow falls. The longest stage: 100m.','Space Octopus'],['月球背面','重力小，落得慢。最长的一关，足足100m。','宇宙章鱼'],['चाँद का दूसरा पहलू','कम गुरुत्वाकर्षण, धीमी गिरावट। सबसे लंबा स्टेज: 100m।','अंतरिक्ष ऑक्टोपस']],
+ w:[['なし','機体で体当たり。'],['None','Ram it with your plane.'],['无','直接用机身撞上去。'],['कोई नहीं','प्लेन से ही टक्कर मारें।']],
+ sword:[['投げる剣','くるくる飛ぶ剣。'],['Throwing Sword','Spins through the air.'],['飞剑','旋转着飞出去的剑。'],['उड़ती तलवार','घूमती हुई जाती है।']],
+ shot:[['ショットガン','紙つぶてを一気に。'],['Shotgun','A burst of paper pellets.'],['霰弹枪','一口气打出一片纸弹。'],['शॉटगन','कागज़ी गोलियों की बौछार।']],
+ fire:[['炎の玉','当たるとはじける。'],['Fireball','Bursts on impact.'],['火球','命中后炸开。'],['आग का गोला','लगते ही फट पड़ता है।']],
+ beam:[['ビーム','つらぬく最強の光。'],['Beam','The strongest. Pierces anything.'],['光束','贯穿一切的最强之光。'],['बीम','सबसे ताकतवर, आर-पार कर देने वाली किरण।']]
+};
+const LF={ja:['"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif','"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif',''],en:['"Yusei Magic",sans-serif','"Zen Maru Gothic",sans-serif',''],
+ zh:['"Baloo 2","ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif','"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif','family=Baloo+2:wght@600&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;700'],hi:['"Baloo 2","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif','Hind,"Kohinoor Devanagari","Noto Sans Devanagari",sans-serif','family=Baloo+2:wght@600&family=Hind:wght@500;700']};
+let lang='en',li=1,DF=LF.en[0];
+const $t=(k,...a)=>TX[k][li].replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const okL=v=>{const q=String(v||'').toLowerCase().split(/[-_]/)[0];return LG.includes(q)?q:''};
+{let v='';try{v=okL(new URLSearchParams(location.search).get('lang'))||okL(localStorage.getItem('kamihikoki2-lang'))}catch(e){}lang=v||(navigator.languages||[navigator.language]).map(okL).find(Boolean)||'en'}
+function applyLang(){li=LG.indexOf(lang);DF=LF[lang][0];const h=document.documentElement;h.lang=lang=='zh'?'zh-Hans':lang;h.style.setProperty('--disp',DF);h.style.setProperty('--body',LF[lang][1]);document.title=$t('title');
+ if(LF[lang][2]&&!document.getElementById('lf-'+lang)){const l=document.createElement('link');l.id='lf-'+lang;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+LF[lang][2]+'&display=swap';document.head.append(l)}
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=$t(e.dataset.t));document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',$t(e.dataset.a)));const c=document.getElementById('code');c.placeholder=$t('mvPh');document.getElementById('bLang').value=lang}
+applyLang();
 const $=i=>document.getElementById(i),T=window.THREE;
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),cl=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -194,7 +289,7 @@ function mkPlane(p){
 /* ---------- 描画の土台 ---------- */
 let R;
 try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}
-catch(e){$('loadt').textContent=T?'この端末では3D表示（WebGL）が使えないようです。':'3Dライブラリを読み込めませんでした。通信を確認して開き直してください。';throw e}
+catch(e){$('loadt').textContent=$t(T?'noGL':'no3');throw e}
 R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.1,400);
 const hemi=new T.HemisphereLight(0xffffff,0x998877,.7),sun=new T.DirectionalLight(0xffffff,.75);
@@ -269,9 +364,9 @@ function buildWorld(c){
  /* 距離の看板とゴール */
  const ok=q=>q[0]<c.goal-3||q[0]>c.goal+15;
  for(let m=10;m<c.goal;m+=10){const s=OFF+m,sd=(m/10)%2?1:-1,p=at(s,sd*(rw+1)),y=yawAt(s);add(G.box,'#a77b4f',p.x,p.y+.6,p.z,.09,1.2,.09);
-  const o=add(new T.PlaneGeometry(1.7,.85),new T.MeshBasicMaterial({side:T.DoubleSide,map:canvasTex(256,128,(x,w,h)=>{x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);x.strokeStyle='#de3f2c';x.lineWidth=12;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#22304a';x.font='72px "Yusei Magic",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(m+'m',w/2,h/2+4)})}),p.x,p.y+1.45,p.z,1,1,1,y)}
+  const o=add(new T.PlaneGeometry(1.7,.85),new T.MeshBasicMaterial({side:T.DoubleSide,map:canvasTex(256,128,(x,w,h)=>{x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);x.strokeStyle='#de3f2c';x.lineWidth=12;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#22304a';x.font='72px '+DF;x.textAlign='center';x.textBaseline='middle';x.fillText(m+'m',w/2,h/2+4)})}),p.x,p.y+1.45,p.z,1,1,1,y)}
  {const s=OFF+c.goal,p=at(s),y=yawAt(s),w=c.W;W.gate=[];for(const q of[-1,1]){const a=at(s,q*w);W.gate.push(add(G.cyl,'#de3f2c',a.x,a.y+4.5,a.z,.22,9,.22))}
-  W.gate.push(add(new T.PlaneGeometry(w*2,2.2),new T.MeshBasicMaterial({side:T.DoubleSide,map:canvasTex(1024,176,(x,a,b)=>{x.fillStyle='#fffdf6';x.fillRect(0,0,a,b);x.fillStyle='#22304a';for(let i=0;i<a/22;i++)for(const j of[0,1,6,7])if((i+j)%2)x.fillRect(i*22,j*22,22,22);x.fillStyle='#de3f2c';x.font='88px "Yusei Magic",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.goal+'m ゴール',a/2,b/2+4)})}),p.x,p.y+8.6,p.z,1,1,1,y))}
+  W.gate.push(add(new T.PlaneGeometry(w*2,2.2),new T.MeshBasicMaterial({side:T.DoubleSide,map:canvasTex(1024,176,(x,a,b)=>{x.fillStyle='#fffdf6';x.fillRect(0,0,a,b);x.fillStyle='#22304a';for(let i=0;i<a/22;i++)for(const j of[0,1,6,7])if((i+j)%2)x.fillRect(i*22,j*22,22,22);x.fillStyle='#de3f2c';x.font='88px '+DF;x.textAlign='center';x.textBaseline='middle';x.fillText($t('gate',c.goal),a/2,b/2+4)})}),p.x,p.y+8.6,p.z,1,1,1,y))}
 
  /* 風景 */
  const tree=(x,y,z,s,L)=>{const g=pick(['#3f8a4a','#4f9d4f','#2f7550','#77ad45']);L.t.push({x,y:y+.9*s,z,sx:.2*s,sy:2*s,c:'#8a6242'});for(let i=0;i<3;i++)L.c.push({x,y:y+(2+i*1.15)*s,z,sx:(1.5-i*.36)*s,sy:1.9*s,ry:r()*6,c:g})};
@@ -422,7 +517,7 @@ function avWeapon(){while(A.hold.children.length)A.hold.remove(A.hold.children[0
 
 /* ---------- ロビー ---------- */
 const LH=['#23407a','#f0a030','#fff3c4'];
-function tag(o,a,b,c){if(o.sp){o.sp.material.map.dispose();o.sp.material.dispose();W.root.remove(o.sp)}const t=canvasTex(320,128,(x,w,h)=>{x.fillStyle=c||'#fffdf6';x.strokeStyle='#22304a';x.lineWidth=8;x.beginPath();x.moveTo(20,6);x.lineTo(w-20,6);x.lineTo(w-6,20);x.lineTo(w-6,h-6);x.lineTo(6,h-6);x.lineTo(6,20);x.closePath();x.fill();x.stroke();x.fillStyle=c?'#fff':'#22304a';x.textAlign='center';x.font='44px "Yusei Magic",sans-serif';x.fillText(a,w/2,58,w-30);x.font='30px "Yusei Magic",sans-serif';x.fillText(b,w/2,102,w-30)});
+function tag(o,a,b,c){if(o.sp){o.sp.material.map.dispose();o.sp.material.dispose();W.root.remove(o.sp)}const t=canvasTex(320,128,(x,w,h)=>{x.fillStyle=c||'#fffdf6';x.strokeStyle='#22304a';x.lineWidth=8;x.beginPath();x.moveTo(20,6);x.lineTo(w-20,6);x.lineTo(w-6,20);x.lineTo(w-6,h-6);x.lineTo(6,h-6);x.lineTo(6,20);x.closePath();x.fill();x.stroke();x.fillStyle=c?'#fff':'#22304a';x.textAlign='center';x.font='44px '+DF;x.fillText(a,w/2,58,w-30);x.font='30px '+DF;x.fillText(b,w/2,102,w-30)});
  const s=o.sp=new T.Sprite(new T.SpriteMaterial({map:t,fog:false}));s.scale.set(2.1,.84,1);s.position.set(o.x,3.55,o.z);W.root.add(s)}
 function buildLobby(c){
  flatWorld(c,'lobby');W.dome(['#141c46','#6b5a9c','#f3a987'],300,[40,140]);sun.color.set('#ffe6c2');hemi.color.set('#dcd8ff');hemi.groundColor.set('#a57a6a');
@@ -441,13 +536,13 @@ function buildLobby(c){
  const cl2=[];for(let i=0;i<26;i++){const a=r()*6.28,d=30+r()*50,q=3+r()*6,y=-14+r()*8;for(let k=0;k<3;k++)cl2.push({x:Math.cos(a)*d+(k-1)*q*1.1,y:y+(k==1?q*.3:0),z:Math.sin(a)*d,sx:q*(k==1?1:.7),sy:q*.5,c:['#f8d2c4','#d9b6cf','#fbe3cf'][k]})}W.inst(G.ico,cl2);
  W.beam=add(new T.CylinderGeometry(1.1,1.1,14,24,1,true),new T.MeshBasicMaterial({color:'#fff3c4',transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}),0,7,0,1,1,1,0,0);W.beam.visible=false;
  freshRun();mkAvatar();lobTags()}
-function lobTags(){for(const o of W.st){const w=o.w,own=!w.id||S.own.includes(w.id),on=S.w==w.id;tag(o,w.n,on?'装備中':own?'攻撃力 '+w.m.toFixed(1)+'回分':w.cost.toLocaleString()+' pt',on?'#1f8a83':0);o.ring.material.color.set(on?'#36d6c6':'#f0a030')}}
+function lobTags(){for(const o of W.st){const w=o.w,own=!w.id||S.own.includes(w.id),on=S.w==w.id;tag(o,w.n,on?$t('on'):own?$t('pow',w.m.toFixed(1)):w.cost.toLocaleString()+' pt',on?'#1f8a83':0);o.ring.material.color.set(on?'#36d6c6':'#f0a030')}}
 function lobCard(){const o=A.near,c=$('wc');$('lp').textContent=wallet().toLocaleString();c.hidden=!o;$('lhint').hidden=!!o;if(!o)return;const w=o.w,own=!w.id||S.own.includes(w.id),on=S.w==w.id,can=wallet()>=w.cost;
- c.innerHTML=`<svg viewBox="0 0 44 44" aria-hidden="true">${w.svg}</svg><div><b>${w.n}</b><p>攻撃力 ${w.m.toFixed(1)}回分<br>${w.d}</p></div><button data-w="${w.id}" ${on||(!own&&!can)?'disabled':''}>${on?'装備中':own?'装備する':can?w.cost.toLocaleString()+' pt<br>で買う':w.cost.toLocaleString()+' pt<br>あと'+(w.cost-wallet()).toLocaleString()}</button>`}
+ c.innerHTML=`<svg viewBox="0 0 44 44" aria-hidden="true">${w.svg}</svg><div><b>${w.n}</b><p>${$t('pow',w.m.toFixed(1))}<br>${w.d}</p></div><button data-w="${w.id}" ${on||(!own&&!can)?'disabled':''}>${on?$t('on'):own?$t('equip'):can?$t('buy',w.cost.toLocaleString()):$t('short',w.cost.toLocaleString(),(w.cost-wallet()).toLocaleString())}</button>`}
 function getWeapon(id){const w=WEAPONS.find(w=>w.id==id);if(!w)return;if(w.id&&!S.own.includes(w.id)){if(wallet()<w.cost)return;S.own.push(w.id);audio();beep([660,880,1320],.09)}else beep([520,700],.07);S.w=w.id;save();setPlane();if(mode=='lobby'){avWeapon();lobTags();lobCard();bits(A.p.clone().add(V(0,1.4,0)),'#ffe39a',24)}}
 /* コースを飛びきったあと。S.ck がロビーに入る資格 */
 function lobby(){const k=S.ck;if(!k)return menu();mode='lobby';paused=false;conf.visible=false;S.course=k.c;if(S.plane!=k.p){S.plane=k.p}setPlane();buildLobby(COURSES[k.c]);reset();
- Object.assign(A,{vy:0,yaw:0,cy:0,cp:.36,near:null,air:0,tel:0});A.p.set(0,0,9);F.pos.copy(A.p);I.tx=I.ty=0;rel({pointerId:pid});$('lt').innerHTML='つぎの相手<br>'+C.boss+'（体力'+C.hp+'）';$('lhint').textContent=matchMedia('(pointer:coarse)').matches?'左側をドラッグで歩く、右側で見まわす':'矢印かWASDで歩く、スペースでジャンプ、ドラッグで見まわす';show('lob');lobCard();camSnap=true;size()}
+ Object.assign(A,{vy:0,yaw:0,cy:0,cp:.36,near:null,air:0,tel:0});A.p.set(0,0,9);F.pos.copy(A.p);I.tx=I.ty=0;rel({pointerId:pid});$('lt').innerHTML=$t('nextUp',C.boss,C.hp);$('lhint').textContent=matchMedia('(pointer:coarse)').matches?$t('hintT'):$t('hintK');show('lob');lobCard();camSnap=true;size()}
 function walk(dt){
  if(mode=='tele'){A.tel+=dt;A.yaw+=dt*(4+A.tel*22);A.p.y+=dt*A.tel*3;return}
  let x=I.tx,y=I.ty*(S.inv?-1:1);const m=Math.min(1,Math.hypot(x,y));
@@ -462,10 +557,10 @@ function lobFx(dt){
  for(const o of W.st){o.m.rotation.y+=dt*1.1;o.m.position.y=1.95+Math.sin(clock*1.8+o.x)*.12;o.ring.scale.setScalar(A.near==o?1.1+.05*Math.sin(clock*8):1)}
  W.holo.rotation.y=Math.PI+Math.sin(clock*.5)*.6;W.holo.position.y=2.75+Math.sin(clock*1.3)*.12;
  W.beam.visible=mode=='tele';if(W.beam.visible){W.beam.position.set(A.p.x,7,A.p.z);W.beam.material.opacity=Math.min(.75,A.tel*1.4);W.beam.scale.set(1.3-A.tel*.6,1,1.3-A.tel*.6)}}
-function goBoss(){if(mode!='lobby'||paused||!S.ck)return;audio();mode='tele';A.tel=0;$('lob').hidden=true;beep([330,440,587,784,1047,1397],.1,'sine',.12);setTimeout(()=>{if(mode=='tele')veil(COURSES[S.course].boss,'の世界へ',hues(S.course),fight)},850)}
+function goBoss(){if(mode!='lobby'||paused||!S.ck)return;audio();mode='tele';A.tel=0;$('lob').hidden=true;beep([330,440,587,784,1047,1397],.1,'sine',.12);setTimeout(()=>{if(mode=='tele')veil(COURSES[S.course].boss,$t('toBoss'),hues(S.course),fight)},850)}
 /* ボスの世界へ。時間はコースの続きから数える */
 function fight(){const k=S.ck;if(!k)return menu();audio();paused=false;conf.visible=false;S.course=k.c;if(!W||W.kind!='arena'||W.c!==COURSES[k.c])buildArena(COURSES[k.c]);clearRun();E={items:[],zones:[]};mkBoss();reset();
- const i=Math.round((ACS-10)/DS),p=V(0,4.6,10);Object.assign(F,{i,s:i*DS,yaw:0,v:5.5,t:k.t,far:C.goal,show:C.goal,pt0:k.pt,re:1});F.pos.copy(p);show('hud');$('aim').hidden=true;$('msg').className='';mode='fly';camSnap=true;size();trails.forEach(l=>{const a=l.geometry.attributes.position;for(let q=0;q<trailN;q++)a.setXYZ(q,p.x,p.y,p.z);l.visible=true});startBoss();hud()}
+ const i=Math.round((ACS-10)/DS),p=V(0,4.6,10);Object.assign(F,{i,s:i*DS,yaw:0,v:5.5,t:k.t,far:C.goal,show:C.goal,pt0:k.pt,re:1});F.pos.copy(p);show('hud');$('aim').hidden=true;$('msg').className=$('msg').textContent='';mode='fly';camSnap=true;size();trails.forEach(l=>{const a=l.geometry.attributes.position;for(let q=0;q<trailN;q++)a.setXYZ(q,p.x,p.y,p.z);l.visible=true});startBoss();hud()}
 function veil(a,b,h,f){const w=$('warp');w.firstChild.style.background=`repeating-conic-gradient(${h[0]} 0 14deg,${h[1]} 14deg 34deg,${h[2]} 34deg 40deg,${h[1]} 40deg 60deg)`;w.children[1].textContent=a;w.children[2].textContent=b;w.classList.add('on');beep([220,330,440,660,880,1320],.09,'sine',.1);if(wg)wg.gain.value=0;setTimeout(()=>{f();setTimeout(()=>w.classList.remove('on'),calm?300:750)},calm?200:650)}
 
 /* ---------- 武器 ---------- */
@@ -523,12 +618,12 @@ function shoot(w){
  if(w.id=='beam'){const o=new T.Group();for(const[r,c,a]of[[.42,'#4fd8ff',.45],[.17,'#ffffff',1]]){const m=new T.Mesh(G.cyl,new T.MeshBasicMaterial({color:c,transparent:true,opacity:a,depthWrite:false,fog:false}));m.rotation.x=Math.PI/2;m.userData.r=r;o.add(m)}
   boom('#7fe8ff',30)();fly(o,.45,k=>{const L=F.pos.distanceTo(to);o.position.lerpVectors(F.pos,to,.5);o.lookAt(to);for(const m of o.children)m.scale.set(m.userData.r*(1-k),L,m.userData.r*(1-k))})}
  beep({sword:[900,1300],shot:[160,110,90],fire:[220,180,120],beam:[1400,1200,1000,800]}[w.id],.06,w.id=='beam'?'sawtooth':'square',.07)}
-function startBoss(){F.boss=true;F.inZone=null;F.boost=0;W.gate.forEach(o=>o.visible=false);$('boss').hidden=false;$('bar').hidden=true;$('boss').firstChild.textContent='BOSS '+C.boss;bossHud();say(C.boss+' 登場！');beep([196,196,262,196],.14,'square',.08);setTimeout(()=>{if(F.boss&&mode=='fly')say('光る輪が弱点！')},1300)}
-function bossHud(){$('boss').children[1].textContent='復帰 '+'●'.repeat(F.life)+'○'.repeat(3-F.life);$('boss').querySelector('b').style.width=Math.max(0,B.hp/B.max*100)+'%'}
+function startBoss(){F.boss=true;F.inZone=null;F.boost=0;W.gate.forEach(o=>o.visible=false);$('boss').hidden=false;$('bar').hidden=true;$('boss').firstChild.textContent='BOSS '+C.boss;bossHud();say($t('appear',C.boss));beep([196,196,262,196],.14,'square',.08);setTimeout(()=>{if(F.boss&&mode=='fly')say($t('weak'))},1300)}
+function bossHud(){$('boss').children[1].textContent=$t('lives')+' '+'●'.repeat(F.life)+'○'.repeat(3-F.life);$('boss').querySelector('b').style.width=Math.max(0,B.hp/B.max*100)+'%'}
 const aimAt=()=>{let b=null,q=1e9;for(const w of B.wk){if(w.cool)continue;const dx=w.p.x-F.pos.x,dz=w.p.z-F.pos.z,d=Math.hypot(dx,dz),c=d+Math.abs(wrap(Math.atan2(-dx,-dz)-F.yaw))*3.2;if(c<q){q=c;b=w}}return b};
 function hitWeak(w){const k=wep();w.cool=4;B.hp=Math.round((B.hp-k.m)*100)/100;F.fx++;F.pt+=30;F.v=Math.min(9.5,F.v+2.2);F.boost=.35;F.vy=Math.max(F.vy,0)+3.6;shoot(k);bossHud();
- if(B.hp<=0){B.dead=.01;F.boss=false;$('boss').hidden=true;$('bar').hidden=false;W.gate.forEach(o=>o.visible=true);bits(B.p,'#ffe14d',60);F.pt+=C.bp;clearGoal(`撃破！ +${C.bp}pt +${C.bd}m`)}
- else{say(k.id?k.n+'！':'ヒット！');beep([520,780,1040],.06,'triangle',.1)}}
+ if(B.hp<=0){B.dead=.01;F.boss=false;$('boss').hidden=true;$('bar').hidden=false;W.gate.forEach(o=>o.visible=true);bits(B.p,'#ffe14d',60);F.pt+=C.bp;clearGoal($t('beat',C.bp,C.bd))}
+ else{say(k.id?$t('shotN',k.n):$t('hit'));beep([520,780,1040],.06,'triangle',.1)}}
 
 /* ---------- ポータル ---------- */
 let port=null,fails=0;
@@ -616,7 +711,7 @@ function party(p){cp=Array.from({length:90},()=>({p:p.clone(),v:V((Math.random()
 function say(t){if(!t)return;const m=$('msg');m.textContent=t;m.classList.remove('on');void m.offsetWidth;m.classList.add('on')}
 function setPlane(){if(plane){holder.remove(plane);plane.traverse(o=>{o.geometry&&!Object.values(G).includes(o.geometry)&&o.geometry.dispose();o.material&&o.material.dispose()})}P=PLANES[S.plane];plane=mkPlane(P);if(S.w){const w=mkWeapon(S.w);w.scale.setScalar(.42);w.position.set(0,-.34,-.1);plane.add(w)}holder.add(plane)}
 function reset(){const y=yawAt(OFF);Object.assign(F,{pos:at(OFF,0,2.9),yaw:y,pitch:0,roll:0,v:0,vy:0,i:Math.round(OFF/DS),s:OFF,l:0,t:0,pt:0,fx:0,boost:0,feather:0,hitT:0,up:0,far:0,over:0,goal:false,boss:false,life:3,pt0:0,re:0,show:0,inZone:null});$('boss').hidden=$('arrow').hidden=true;$('bar').hidden=false;W.gate.forEach(o=>o.visible=true);F.wind.set(0,0,0);combo=0;I.x=I.y=I.tx=I.ty=0;holder.position.copy(F.pos);holder.rotation.set(0,y,0,'YXZ');trails.forEach(l=>l.visible=false)}
-function launch(pw){F.power=pw;F.v=(3.5+1.7*pw)*P.v;F.pitch=.06;mode='fly';size();if(pw>.97){say('ナイススロー！');F.v+=.4;F.pt+=20;beep([660,880,1180])}else beep([420,560]);
+function launch(pw){F.power=pw;F.v=(3.5+1.7*pw)*P.v;F.pitch=.06;mode='fly';size();if(pw>.97){say($t('nice'));F.v+=.4;F.pt+=20;beep([660,880,1180])}else beep([420,560]);
  trails.forEach((l,q)=>{const a=l.geometry.attributes.position;for(let i=0;i<trailN;i++)a.setXYZ(i,F.pos.x,F.pos.y,F.pos.z);l.visible=true})}
 const q1=V(),q2=V();
 function sim(dt){
@@ -626,7 +721,7 @@ function sim(dt){
  let up=0,zone=null;q1.set(0,0,0);let tail=0;
  if(!bs)for(const z of E.zones){if(z.t=='up'){const d=Math.hypot(p.x-z.p.x,p.z-z.p.z);if(d<z.r&&p.y-z.p.y<z.h){up=5.2*(1-.35*d/z.r);zone=z}}
   else if(F.s>z.s&&F.s<z.s+7){zone=z;if(z.t=='tail')tail=3.4;else if(z.t=='head')tail=-1.6*(1.15-P.st*.7);else q1.copy(z.dir).multiplyScalar(2.4*(1.15-P.st))}}
- if(zone&&zone!=F.inZone&&!F.goal){say({up:'上昇気流！',tail:'追い風！',head:'向かい風！',left:'横風！',right:'横風！'}[zone.t]);if(zone.t=='up'||zone.t=='tail')F.fx++,beep([520,700,940],.07,'sine',.1)}F.inZone=zone;
+ if(zone&&zone!=F.inZone&&!F.goal){say($t({left:'side',right:'side'}[zone.t]||zone.t));if(zone.t=='up'||zone.t=='tail')F.fx++,beep([520,700,940],.07,'sine',.1)}F.inZone=zone;
  F.up+=(up-F.up)*Math.min(1,5*dt);F.wind.lerp(q1,Math.min(1,4*dt));
  /* 姿勢と速度 */
  F.boost=Math.max(0,F.boost-dt);F.feather=Math.max(0,F.feather-dt);F.hitT=Math.max(0,F.hitT-dt);
@@ -645,28 +740,28 @@ function sim(dt){
  const g=W.g[ni],top=g+(bs?9:12);if(p.y>top){p.y=top;F.vy=Math.min(F.vy,0)}
  if(!bs&&!F.goal&&Math.abs(l)>C.W){const e=l-Math.sign(l)*C.W;p.x-=rr.x*e;p.z-=rr.z*e;F.yaw+=wrap(yawAt(F.s+2)-F.yaw)*Math.min(1,5*dt);F.v*=1-.35*dt}
  /* 障害物 */
- if(bs){const dx=p.x-B.p.x,dy=p.y-B.p.y,dz=p.z-B.p.z,d=Math.hypot(dx,dy*.9,dz)||1,m=2.15;if(d<m){p.x+=dx/d*(m-d);p.y+=dy/d*(m-d);p.z+=dz/d*(m-d);if(!F.hitT){F.hitT=.8;F.v*=.7;F.yaw+=wrap(Math.atan2(-dx,-dz)-F.yaw)*.5;say('コツン！');beep([190,120],.1,'square',.08);shake=.3}}
+ if(bs){const dx=p.x-B.p.x,dy=p.y-B.p.y,dz=p.z-B.p.z,d=Math.hypot(dx,dy*.9,dz)||1,m=2.15;if(d<m){p.x+=dx/d*(m-d);p.y+=dy/d*(m-d);p.z+=dz/d*(m-d);if(!F.hitT){F.hitT=.8;F.v*=.7;F.yaw+=wrap(Math.atan2(-dx,-dz)-F.yaw)*.5;say($t('bump'));beep([190,120],.1,'square',.08);shake=.3}}
   for(const w of B.wk)if(!w.cool&&w.p.distanceTo(p)<1.4){hitWeak(w);break}
   /* 近くまで来たら少し吸いよせる（同じ所を回り続けないように） */
   if(F.boss&&tg&&!tg.cool){const D=tg.p.distanceTo(p);if(D<3.4)p.addScaledVector(q1.copy(tg.p).sub(p).divideScalar(D),1.3*dt)}}
- if(!F.goal&&!F.boss)for(const o of W.obs){q1.copy(o.b).sub(o.a);const L=q1.lengthSq(),t=L?cl(q2.copy(p).sub(o.a).dot(q1)/L,0,1):0;q2.copy(o.a).addScaledVector(q1,t);const d=q2.distanceTo(p),m=o.r+.28;if(d<m){q1.copy(p).sub(q2);if(q1.lengthSq()<1e-6)q1.set(rr.x,.3,rr.z);q1.normalize();if(L>30&&Math.abs(o.a.y-o.b.y)<2.5)q1.set(0,q1.y>=0?1:-1,0),q2.y=q2.y;p.addScaledVector(q1,m-d+.02);if(!F.hitT){F.v*=.62;F.boost=0;F.hitT=.8;combo=0;say('コツン！');beep([190,120],.1,'square',.08);shake=.35}}}
+ if(!F.goal&&!F.boss)for(const o of W.obs){q1.copy(o.b).sub(o.a);const L=q1.lengthSq(),t=L?cl(q2.copy(p).sub(o.a).dot(q1)/L,0,1):0;q2.copy(o.a).addScaledVector(q1,t);const d=q2.distanceTo(p),m=o.r+.28;if(d<m){q1.copy(p).sub(q2);if(q1.lengthSq()<1e-6)q1.set(rr.x,.3,rr.z);q1.normalize();if(L>30&&Math.abs(o.a.y-o.b.y)<2.5)q1.set(0,q1.y>=0?1:-1,0),q2.y=q2.y;p.addScaledVector(q1,m-d+.02);if(!F.hitT){F.v*=.62;F.boost=0;F.hitT=.8;combo=0;say($t('bump'));beep([190,120],.1,'square',.08);shake=.35}}}
  /* アイテム */
  for(const i of E.items){if(!i.on||Math.abs(i.s-F.s)>4)continue;const rad=i.k=='ring'?1.45:i.k=='star'?1.05:1.3;if(i.p.distanceTo(p)<rad){i.on=0;if(i.o)i.o.visible=false;
   if(i.k=='star'){combo++;F.pt+=10+Math.min(20,combo-1);beep([700+Math.min(12,combo)*60],.08,'triangle',.1)}
-  if(i.k=='ring'){F.boost=.65;F.fx++;F.pt+=20;F.v+=.8;F.vy+=2.2;say('ダッシュ！ '+F.fx+'つなぎ');beep([440,660,990],.07,'sawtooth',.06)}
-  if(i.k=='feather'){F.feather=2.4;F.fx++;F.vy+=1.6;F.pt+=20;say('ふわり… '+F.fx+'つなぎ');beep([880,1100],.12,'sine',.1)}
-  if(i.k=='crane'){F.pt+=150;say('金の折り鶴 +150');beep([660,880,1100,1320],.09)}}}
- const pr=F.s-OFF;if(!F.goal&&!F.boss){F.far=Math.max(F.far,cl(pr,0,C.goal));if(pr>=C.goal)courseGoal('ゴール！')}
+  if(i.k=='ring'){F.boost=.65;F.fx++;F.pt+=20;F.v+=.8;F.vy+=2.2;say($t('dash',F.fx));beep([440,660,990],.07,'sawtooth',.06)}
+  if(i.k=='feather'){F.feather=2.4;F.fx++;F.vy+=1.6;F.pt+=20;say($t('float',F.fx));beep([880,1100],.12,'sine',.1)}
+  if(i.k=='crane'){F.pt+=150;say($t('crane'));beep([660,880,1100,1320],.09)}}}
+ const pr=F.s-OFF;if(!F.goal&&!F.boss){F.far=Math.max(F.far,cl(pr,0,C.goal));if(pr>=C.goal)courseGoal($t('goal'))}
  if(F.goal){/* ポータルが機体を引きよせる */
   const o=port.p,dx=o.x-p.x,dz=o.z-p.z,d=Math.hypot(dx,dz);F.over+=dt;F.v+=(6.2-F.v)*Math.min(1,3*dt);F.boost=0;
   if(d>1.2)F.yaw+=wrap(Math.atan2(-dx,-dz)-F.yaw)*Math.min(1,6*dt);p.y+=(o.y-p.y)*Math.min(1,3.4*dt);p.y=Math.max(p.y,g+.5);
   if(d<.7||F.s>port.s||F.over>5)warp()}
- else if(F.boss&&p.y<g+.25&&F.life>0){F.life--;p.y=g+.3;F.vy=6.5;F.pitch=.3;F.v=Math.max(F.v,5);bossHud();say('ふんばった！');beep([260,390,520],.07,'triangle',.1);shake=.2}
+ else if(F.boss&&p.y<g+.25&&F.life>0){F.life--;p.y=g+.3;F.vy=6.5;F.pitch=.3;F.v=Math.max(F.v,5);bossHud();say($t('save'));beep([260,390,520],.07,'triangle',.1);shake=.2}
  else if(p.y<g+.2){p.y=g+.2;mode='land';F.over=1.1;shake=.15;beep([240,180],.1,'sine',.1)}
  else if(!F.boss&&F.t>60)finish();
 }
 let shake=0;
-function slide(dt){F.over-=dt;F.v*=Math.exp(-4.5*dt);F.pos.x-=Math.sin(F.yaw)*F.v*dt;F.pos.z-=Math.cos(F.yaw)*F.v*dt;F.pitch*=.9;F.roll*=.9;const[n]=near(F.pos.x,F.pos.z,F.i,30);F.i=n;F.s=n*DS;F.pos.y=W.g[n]+.2;/* 滑走分も記録に入る */const c=W.P[n],r=W.R[n],al=(F.pos.x-c.x)*r.z-(F.pos.z-c.z)*r.x;F.far=Math.max(F.far,F.boss?0:cl(F.s+al-OFF,0,C.goal));if(!F.boss&&F.far>=C.goal){mode='fly';courseGoal('すべりこみゴール！')}else if(F.over<=0)finish()}
+function slide(dt){F.over-=dt;F.v*=Math.exp(-4.5*dt);F.pos.x-=Math.sin(F.yaw)*F.v*dt;F.pos.z-=Math.cos(F.yaw)*F.v*dt;F.pitch*=.9;F.roll*=.9;const[n]=near(F.pos.x,F.pos.z,F.i,30);F.i=n;F.s=n*DS;F.pos.y=W.g[n]+.2;/* 滑走分も記録に入る */const c=W.P[n],r=W.R[n],al=(F.pos.x-c.x)*r.z-(F.pos.z-c.z)*r.x;F.far=Math.max(F.far,F.boss?0:cl(F.s+al-OFF,0,C.goal));if(!F.boss&&F.far>=C.goal){mode='fly';courseGoal($t('slideG'))}else if(F.over<=0)finish()}
 let got=null;
 function record(clear){
  const cm=clear?(C.goal+C.bd)*100:Math.floor(F.far*100+1e-6),old=S.best[C.id]||0,nb=cm>old,before=S.pts,sum=F.pt+(F.re?0:Math.floor(F.far)*2),x={cm,p:P.id,t:Date.now(),pt:sum+F.pt0,s:clear?+F.t.toFixed(2):0,w:S.w,b:1};S.pts+=sum;
@@ -676,62 +771,68 @@ function record(clear){
  if(clear){S.un=Math.max(S.un,Math.min(COURSES.length-1,S.course+1));if(S.course==COURSES.length-1)S.fin=1}
  if(F.re&&S.ck){if(clear)S.ck=null;else S.ck.t=F.t}save();
  return{cm,old,nb,sum,x,sc:score(C,x),pa:parts(C,x),hi:score(C,x)>top,un:PLANES.filter(p=>p.need&&before<p.need&&S.pts>=p.need)}}
-function opened(t){F.goal=true;F.over=0;F.hitT=0;say(t);party(F.pos);beep([523,659,784,1047],.13);openPortal();setTimeout(()=>{if(port&&mode=='fly'){say('ポータルが開いた！');beep([392,587,880,1175],.11,'sine',.12)}},900)}
+function opened(t){F.goal=true;F.over=0;F.hitT=0;say(t);party(F.pos);beep([523,659,784,1047],.13);openPortal();setTimeout(()=>{if(port&&mode=='fly'){say($t('portal'));beep([392,587,880,1175],.11,'sine',.12)}},900)}
 /* コースのゴール：距離とポイントを確定してロビーへ。クリアになるのはボスを倒したとき */
 function courseGoal(t){F.far=C.goal;F.pt+=100;const sum=F.pt+C.goal*2;S.pts+=sum;S.best[C.id]=Math.max(S.best[C.id]||0,C.goal*100);S.ck={c:S.course,t:F.t,pt:sum,p:S.plane};save();opened(t)}
 /* ボスを倒した瞬間に記録する */
 function clearGoal(t){fails=0;F.far=C.goal+C.bd;got={...record(true),t:F.t,m:C.goal+C.bd,i:S.course};opened(t)}
 /* くぐる：コースのポータルはロビーへ、ボスの世界のポータルは次のステージへ */
 function warp(){
- mode='warp';rel({pointerId:pid});if(!F.re){fails=0;return veil('ロビー','ボス戦の準備をしよう',LH,lobby)}
+ mode='warp';rel({pointerId:pid});if(!F.re){fails=0;return veil($t('lobby'),$t('lobbyS'),LH,lobby)}
  const from=S.course,last=from==COURSES.length-1,n=COURSES[from+1];
- veil(last?'旅のおわりへ':'ステージ '+(from+2),last?'':n.n,hues(from),()=>{
-  if(last){menu();$('finl').innerHTML=COURSES.map(c=>{const l=(S.log[c.id]||[]).find(x=>x.b&&x.s);return`<span>${c.n}</span><span>${l?(l.cm/100)+' m':''}</span><span>${l?l.s.toFixed(1)+' 秒':''}</span><b>${l?score(c,l).toLocaleString():'—'}</b>`}).join('')+`<span style="grid-column:1/4;font-weight:700">合計スコア</span><b style="font-size:24px;color:var(--red)">${total().toLocaleString()}</b>`;show('menu','fin');party(F.pos)}
+ veil(last?$t('toEnd'):$t('stage',from+2),last?'':n.n,hues(from),()=>{
+  if(last){menu();$('finl').innerHTML=COURSES.map(c=>{const l=(S.log[c.id]||[]).find(x=>x.b&&x.s);return`<span>${c.n}</span><span>${l?(l.cm/100)+' m':''}</span><span>${l?$t('sec',l.s.toFixed(1)):''}</span><b>${l?score(c,l).toLocaleString():'—'}</b>`}).join('')+`<span style="grid-column:1/4;font-weight:700">${$t('total')}</span><b style="font-size:24px;color:var(--red)">${total().toLocaleString()}</b>`;show('menu','fin');party(F.pos)}
   else{S.course=from+1;save();menu(got)}})}
 function finish(){
  mode='end';fails++;const q=record(false),{cm,nb}=q;
- $('rh').textContent='ステージ'+(S.course+1)+' '+C.n+'：'+P.n;$('rc').textContent=cm.toLocaleString();$('stamp').hidden=!nb;
- const bo=F.re;$('bAgain').textContent=bo?'ボスから再挑戦':'もう一度とばす';$('bFirst').hidden=!bo;
- const rows=[bo?['BOSS '+C.boss,'残り '+Math.ceil(B.hp/B.max*100)+'%']:['ゴールまで','あと '+Math.max(0,C.goal-cm/100).toFixed(2)+' m'],['もらったポイント',q.sum+' pt'],['スコア',q.sc.toLocaleString()],['自己ベスト',S.best[C.id].toLocaleString()+' cm'],['使えるポイント',wallet().toLocaleString()+' pt'],...q.un.map(p=>['新しい機体','「'+p.n+'」が解放'])];
+ $('rh').textContent=$t('resT',S.course+1,C.n,P.n);$('rc').textContent=cm.toLocaleString();$('stamp').hidden=!nb;
+ const bo=F.re;$('bAgain').textContent=$t(bo?'reBoss':'again');$('bFirst').hidden=!bo;
+ const rows=[bo?['BOSS '+C.boss,$t('left',Math.ceil(B.hp/B.max*100))]:[$t('toGoal'),$t('leftM',Math.max(0,C.goal-cm/100).toFixed(2))],[$t('gotPt'),q.sum+' pt'],[$t('score'),q.sc.toLocaleString()],[$t('best'),S.best[C.id].toLocaleString()+' cm'],[$t('wal'),wallet().toLocaleString()+' pt'],...q.un.map(p=>[$t('newP'),$t('unl',p.n)])];
  $('rd').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
  if(nb&&q.old)party(F.pos);show('res');if(wg)wg.gain.value=0}
 
 /* ---------- 画面 ---------- */
 function show(...a){for(const i of['menu','hud','res','pau','rec','fin','shop','lob'])$(i).hidden=!a.includes(i)}
 const need=()=>P.need&&S.pts<P.need;
-function drawMenu(){P=PLANES[S.plane];$('tot').textContent=wallet().toLocaleString();{const k=S.ck,b=$('bLob');b.hidden=!k||!$('arr').hidden;if(k)b.textContent='ロビーから再開（BOSS '+COURSES[k.c].boss+'）'};$('pn').textContent=P.n;$('pd').textContent=need()?`累計であと ${(P.need-S.pts).toLocaleString()} pt 集めると使えます`:P.d;
- $('stats').innerHTML=['速さ','浮く力','小回り','風つよさ'].map((n,i)=>`<div>${n}<i><b style="width:${P.bars[i]*10}%"></b></i></div>`).join('');
- [...$('courses').children].forEach((b,i)=>{const c=COURSES[i],k=S.best[c.id]||0,lk=i>S.un;b.disabled=lk;b.setAttribute('aria-pressed',i==S.course);b.querySelector('small').textContent=lk?'まだ行けません':i<S.un||(i==COURSES.length-1&&S.fin)?'クリア済み':k?'最高 '+(k/100).toFixed(1)+' m':'挑戦できます'});
- $('info').innerHTML=`<b>ステージ${S.course+1}　ゴール ${C.goal}m</b>BOSS：${C.boss}<br>${C.h}`;
- $('bGo').textContent=need()?'まだ使えません':'とばす';$('bGo').style.opacity=need()?.5:1}
-$('courses').innerHTML=COURSES.map((c,i)=>`<button data-i="${i}" style="--g:${c.g}">${i+1}. ${c.n}<small></small></button>`).join('');
+function drawMenu(){P=PLANES[S.plane];$('tot').textContent=wallet().toLocaleString();{const k=S.ck,b=$('bLob');b.hidden=!k||!$('arr').hidden;if(k)b.textContent=$t('resume',COURSES[k.c].boss)};$('pn').textContent=P.n;$('pd').textContent=need()?$t('needPt',(P.need-S.pts).toLocaleString()):P.d;
+ $('stats').innerHTML=[0,1,2,3].map(i=>`<div>${$t('st'+i)}<i><b style="width:${P.bars[i]*10}%"></b></i></div>`).join('');
+ [...$('courses').children].forEach((b,i)=>{const c=COURSES[i],k=S.best[c.id]||0,lk=i>S.un;b.disabled=lk;b.setAttribute('aria-pressed',i==S.course);b.querySelector('small').textContent=lk?$t('cLock'):i<S.un||(i==COURSES.length-1&&S.fin)?$t('cClear'):k?$t('cBest',(k/100).toFixed(1)):$t('cTry')});
+ $('info').innerHTML=$t('info',S.course+1,C.goal,C.boss)+'<br>'+C.h;
+ $('bGo').textContent=$t(need()?'lockedP':'fly');$('bGo').style.opacity=need()?.5:1}
+function names(){for(const p of PLANES)[p.n,p.d]=NM[p.id][li];for(const c of COURSES)[c.n,c.h,c.boss]=NM[c.id][li];for(const w of WEAPONS)[w.n,w.d]=NM[w.id||'w'][li];$('courses').innerHTML=COURSES.map((c,i)=>`<button data-i="${i}" style="--g:${c.g}">${i+1}. ${c.n}<small></small></button>`).join('')}
+names();
+/* 3Dの看板に描く文字は、書体を読み込んでから描く */
+const fontReady=()=>{const f=DF,s='0123456789m .,pt×+-BOSS'+COURSES.map(c=>c.boss+c.n).join('')+WEAPONS.map(w=>w.n).join('')+['gate','on','pow'].map(k=>TX[k][li]).join('')+(LF[lang][2]?'':'なし');if(!document.fonts)return Promise.resolve();
+ const l=document.getElementById('lf-'+lang),css=!l||l.sheet?Promise.resolve():new Promise(r=>{l.addEventListener('load',r);l.addEventListener('error',r)});return Promise.race([css.then(()=>document.fonts.load('40px '+f,s)),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})};
+$('bLang').onchange=async e=>{lang=okL(e.target.value)||'en';try{localStorage.setItem('kamihikoki2-lang',lang)}catch(_){}applyLang();names();drawMenu();if(mg)menu(mg);const now=lang;await fontReady();if(now!=lang||mode!='menu')return;buildWorld(COURSES[S.course]);menu(mg)};
 const seed=()=>Math.floor(Math.random()*1e9);
-function menu(g){g=g&&g.sum?g:null;const ar=$('arr');ar.hidden=!g;$('courses').hidden=!!g;if(g)ar.innerHTML=`<b>ステージ${g.i+1} クリア！</b>スコア ${g.sc.toLocaleString()}${g.hi?'（最高！）':''}<br><span style="font-weight:500">ポイント ${g.pa[0]}＋飛距離 ${g.m}m ${g.pa[1]}＋タイム ${g.t.toFixed(1)}秒 ${g.pa[2]}</span>${g.un.length?'<br>':''}${g.un.map(p=>'新しい機体「'+p.n+'」').join('')}<br>次に飛ばす機体を選んでください`;mode='menu';paused=false;useCourse();clearRun();E={items:[],zones:[]};reset();conf.visible=false;drawMenu();show('menu');size();if(!g)$('courses').children[S.course].scrollIntoView({block:'nearest',inline:'center'})}
+let mg=null;
+function menu(g){g=mg=g&&g.sum?g:null;const ar=$('arr');ar.hidden=!g;$('courses').hidden=!!g;if(g)ar.innerHTML=`${$t('clr',g.i+1,g.sc.toLocaleString(),g.hi?$t('hi'):'')}<br><span style="font-weight:500">${$t('brk',g.pa[0],g.m,g.pa[1],g.t.toFixed(1),g.pa[2])}</span>${g.un.length?'<br>':''}${g.un.map(p=>$t('newP2',p.n)).join(' ')}<br>${$t('pickN')}`;mode='menu';paused=false;useCourse();clearRun();E={items:[],zones:[]};reset();conf.visible=false;drawMenu();show('menu');size();if(!g)$('courses').children[S.course].scrollIntoView({block:'nearest',inline:'center'})}
 const useCourse=()=>{if(!W||W.kind!='course'||W.c!==COURSES[S.course])buildWorld(COURSES[S.course])};
-function aim(){if(need())return;useCourse();audio();mode='aim';paused=false;conf.visible=false;setupRun(seed());reset();show('hud');$('aim').hidden=false;$('msg').className='';const b=S.best[C.id],i=$('bar').querySelector('i');i.hidden=!b;if(b)i.style.left=Math.min(100,b/C.goal)+'%';gt=0;hud();camSnap=true;size()}
+function aim(){if(need())return;useCourse();audio();mode='aim';paused=false;conf.visible=false;setupRun(seed());reset();show('hud');$('aim').hidden=false;$('msg').className=$('msg').textContent='';const b=S.best[C.id],i=$('bar').querySelector('i');i.hidden=!b;if(b)i.style.left=Math.min(100,b/C.goal)+'%';gt=0;hud();camSnap=true;size()}
 function turnPlane(d){S.plane=(S.plane+d+PLANES.length)%PLANES.length;setPlane();save();drawMenu()}
 $('pv').onclick=()=>turnPlane(-1);$('nx').onclick=()=>turnPlane(1);
 $('courses').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||b.dataset.i==S.course)return;S.course=+b.dataset.i;fails=0;save();buildWorld(COURSES[S.course]);menu();b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})};
-$('bGo').onclick=aim;$('bAgain').onclick=()=>F.re&&S.ck?fight():aim();$('bFirst').onclick=()=>lobby();$('bLob').onclick=()=>veil('ロビー','ボス戦の準備をしよう',LH,lobby);
-function shop(){$('wal').textContent=wallet().toLocaleString();$('shl').innerHTML=WEAPONS.map(w=>{const own=!w.id||S.own.includes(w.id),on=S.w==w.id,can=wallet()>=w.cost;return`<li><svg viewBox="0 0 44 44" aria-hidden="true">${w.svg}</svg><div><b>${w.n}</b><p>攻撃力 ${w.m.toFixed(1)}回分<br>${w.d}</p></div><button data-w="${w.id}" class="${on?'on':own?'':can?'buy':''}" ${on||(!own&&!can)?'disabled':''} style="${on?'color:#fff':''}">${on?'装備中':own?'装備する':can?w.cost.toLocaleString()+' pt<br>で買う':w.cost.toLocaleString()+' pt<br>あと'+(w.cost-wallet()).toLocaleString()}</button></li>`}).join('')}
+$('bGo').onclick=aim;$('bAgain').onclick=()=>F.re&&S.ck?fight():aim();$('bFirst').onclick=()=>lobby();$('bLob').onclick=()=>veil($t('lobby'),$t('lobbyS'),LH,lobby);
+function shop(){$('wal').textContent=wallet().toLocaleString();$('shl').innerHTML=WEAPONS.map(w=>{const own=!w.id||S.own.includes(w.id),on=S.w==w.id,can=wallet()>=w.cost;return`<li><svg viewBox="0 0 44 44" aria-hidden="true">${w.svg}</svg><div><b>${w.n}</b><p>${$t('pow',w.m.toFixed(1))}<br>${w.d}</p></div><button data-w="${w.id}" class="${on?'on':own?'':can?'buy':''}" ${on||(!own&&!can)?'disabled':''} style="${on?'color:#fff':''}">${on?$t('on'):own?$t('equip'):can?$t('buy',w.cost.toLocaleString()):$t('short',w.cost.toLocaleString(),(w.cost-wallet()).toLocaleString())}</button></li>`}).join('')}
 $('bShop').onclick=()=>{I.tx=I.ty=0;paused=true;shop();show('lob','shop')};$('bShopX').onclick=()=>{paused=false;show('lob');lobCard()};$('wc').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)getWeapon(b.dataset.w)};$('bBoss').onclick=goBoss;$('bJump').onpointerdown=e=>{e.preventDefault();jump()};$('bJump').onclick=e=>{if(!e.detail)jump()};$('bLP').onclick=()=>pause(true);
 $('shl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;getWeapon(b.dataset.w);shop()};$('bMenu').onclick=()=>menu();$('bHome').onclick=()=>menu();$('bRetry').onclick=()=>{if(F.re&&S.ck){S.ck.t=F.t;save();fight()}else aim()};$('bQuit').onclick=()=>menu();
 const throwIt=()=>{if(mode!='aim'||paused)return;$('aim').hidden=true;launch(gauge())};$('bThrow').onclick=throwIt;
 const pause=on=>{if(on&&!['aim','fly','land','lobby'].includes(mode))return;paused=on;I.tx=I.ty=0;opt();$('bRetry').hidden=mode=='lobby';const v=mode=='lobby'?'lob':'hud';on?show(v,'pau'):show(v);if(wg)wg.gain.value=0};
 $('bPause').onclick=()=>pause(true);$('bRes').onclick=()=>pause(false);
-const opt=()=>{$('bSnd').textContent='音：'+(S.mute?'なし':'あり');$('bInv').textContent='上下：'+(S.inv?'反転':'標準')};
+const opt=()=>{$('bSnd').textContent=$t(S.mute?'sndOff':'sndOn');$('bInv').textContent=$t(S.inv?'invR':'invN')};
 $('bSnd').onclick=()=>{S.mute=!S.mute;save();opt();if(!S.mute)audio()};$('bInv').onclick=()=>{S.inv=!S.inv;save();opt()};
 let back='menu';
-const rec=f=>{back=f;$('mvm').textContent='';$('code').value='';$('rl').innerHTML=`<p style="margin:0 0 10px;font-size:14px">合計スコア <b style="font:400 24px 'Yusei Magic',sans-serif;color:var(--red)">${total().toLocaleString()}</b><br>ポイント＋飛距離＋タイム。各ステージの最高の合計です。</p>`+COURSES.map(c=>{const l=S.log[c.id]||[];return`<h3>${c.n}（${c.goal}m）</h3><ol>${l.length?l.map((x,i)=>{const d=new Date(+x.t),p=PLANES.find(p=>p.id==x.p);return`<li><span>${i+1}</span><b>${score(c,x).toLocaleString()}</b><span>${(x.cm/100).toFixed(x.s?0:1)}m ${x.s?(+x.s).toFixed(1)+'秒':'未クリア'}　${p?p.n:''}</span><span>${d.getMonth()+1}/${d.getDate()}</span></li>`}).join(''):'<li style="display:block">まだ飛ばしていません</li>'}</ol>`}).join('');$('sv').textContent=canSave?'記録はあなたのアカウントに保存され、別の端末でも続きから遊べます。':'記録はこの端末のブラウザに保存されています。';show(f,'rec')};
+const rec=f=>{back=f;$('mvm').textContent='';$('code').value='';$('rl').innerHTML=`<p style="margin:0 0 10px;font-size:14px">${$t('total')} <b style="font:400 24px var(--disp);color:var(--red)">${total().toLocaleString()}</b><br>${$t('recP')}</p>`+COURSES.map(c=>{const l=S.log[c.id]||[];return`<h3>${c.n}${lang=='ja'||lang=='zh'?`（${c.goal}m）`:` (${c.goal}m)`}</h3><ol>${l.length?l.map((x,i)=>{const d=new Date(+x.t),p=PLANES.find(p=>p.id==x.p);return`<li><span>${i+1}</span><b>${score(c,x).toLocaleString()}</b><span>${(x.cm/100).toFixed(x.s?0:1)}m ${x.s?$t('sec',(+x.s).toFixed(1)).replace(lang=='ja'?' ':'','') :$t('notClr')}　${p?p.n:''}</span><span>${d.toLocaleDateString(lang=='en'?'en-US':lang=='hi'?'hi-IN-u-nu-latn':lang,{month:'numeric',day:'numeric'})}</span></li>`}).join(''):'<li style="display:block">'+$t('noRec')+'</li>'}</ol>`}).join('');$('sv').textContent=$t(canSave?'svA':'svB');show(f,'rec')};
 /* 引き継ぎコード：KH2.検査値.中身（base64url）。読み込みは上書きせず、良いほうの記録を残して合わせる */
 const crc=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)};
 const enc=()=>{const{pts,best,log,un,fin,own,w,ck}=S,b=btoa(JSON.stringify({pts,best,log,un,fin,own,w,ck})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'KH2.'+crc(b)+'.'+b};
 const dec=t=>{const m=/^KH2\.([0-9a-z]+)\.([\w-]+)$/.exec(t.replace(/\s+/g,''));if(!m||crc(m[2])!=m[1])return null;try{const o=JSON.parse(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')));return o&&typeof o=='object'?o:null}catch(e){return null}};
 const note=t=>$('mvm').textContent=t;
-$('bOut').onclick=async()=>{const c=$('code');c.value=enc();let ok=false;try{await navigator.clipboard.writeText(c.value);ok=true}catch(e){try{c.focus();c.select();ok=document.execCommand('copy')}catch(_){}}note(ok?'コピーしました。メモ帳などに保存してください。':'コピーできませんでした。上の文字を長押しして、全部コピーしてください。')};
-$('bIn').onclick=()=>{const v=$('code').value;if(!v.trim())return note('先にコードを貼り付けてください。');const o=dec(v);if(!o)return note('コードが正しくありません。途中で切れていないか確かめてください。');
+$('bOut').onclick=async()=>{const c=$('code');c.value=enc();let ok=false;try{await navigator.clipboard.writeText(c.value);ok=true}catch(e){try{c.focus();c.select();ok=document.execCommand('copy')}catch(_){}}note(ok?$t('mvOk'):$t('mvNg'))};
+$('bIn').onclick=()=>{const v=$('code').value;if(!v.trim())return note($t('mvNo'));const o=dec(v);if(!o)return note($t('mvBad'));
  merge(o);if(!S.ck&&o.ck&&o.ck.c<=S.un)S.ck={c:cl(o.ck.c|0,0,S.un),t:+o.ck.t||0,pt:+o.ck.pt||0,p:cl(o.ck.p|0,0,PLANES.length-1)};
- save();setPlane();drawMenu();rec(back);$('code').value='';note('読み込みました。良いほうの記録を残しています。')};
+ save();setPlane();drawMenu();rec(back);$('code').value='';note($t('mvDone'))};
 $('bRec').onclick=()=>rec('menu');$('bRec2').onclick=()=>rec('res');$('bClose').onclick=()=>show(back);
 
 /* ---------- 操作 ---------- */
@@ -749,7 +850,7 @@ let gt=0,clock=0,camSnap=true;const camP=V(),camL=V();
 const gauge=()=>{const x=gpos();return x>=.9&&x<=.97?1:x<.9?.15+.8*x/.9:.8};
 const gpos=()=>{const x=(gt*.85)%2;return x<1?x:2-x};
 function arrow(){const a=$('arrow'),w=mode=='fly'&&F.boss?aimAt():null;if(!w){a.hidden=true;return}q1.copy(w.p).applyMatrix4(cam.matrixWorldInverse);const bk=q1.z>0;q1.applyMatrix4(cam.projectionMatrix);let x=q1.x,y=q1.y;if(bk){x=-x;y=-y}if(!bk&&Math.abs(x)<.92&&Math.abs(y)<.8){a.hidden=true;return}const m=Math.max(Math.abs(x)/.86,Math.abs(y)/.62,.01);x/=m;y/=m;a.hidden=false;a.style.transform=`translate(${(x+1)/2*innerWidth}px,${(1-y)/2*innerHeight}px) rotate(${Math.atan2(-y*innerHeight,x*innerWidth)}rad)`}
-function hud(){F.show=F.goal?Math.min(F.far,F.show+.35):F.far;$('cm').textContent=Math.floor(F.show*100+1e-6).toLocaleString();$('pt').textContent=F.pt;$('alt').textContent=mode=='aim'?'ステージ'+(S.course+1)+' '+C.n:(F.boss?'計測停止中　'+F.t.toFixed(1)+'秒　高さ ':F.goal?F.t.toFixed(1)+'秒　高さ ':'ゴールまで '+Math.ceil(C.goal-F.far)+' m　高さ ')+Math.max(0,Math.round((F.pos.y-W.g[F.i]-.2)*100))+' cm';arrow();$('bar').firstChild.style.width=Math.min(100,F.far/C.goal*100)+'%'}
+function hud(){F.show=F.goal?Math.min(F.far,F.show+.35):F.far;$('cm').textContent=Math.floor(F.show*100+1e-6).toLocaleString();$('pt').textContent=F.pt;$('alt').textContent=mode=='aim'?$t('hAim',S.course+1,C.n):$t(F.boss?'hBoss':F.goal?'hGoal':'hFly',F.boss||F.goal?F.t.toFixed(1):Math.ceil(C.goal-F.far),Math.max(0,Math.round((F.pos.y-W.g[F.i]-.2)*100)));arrow();$('bar').firstChild.style.width=Math.min(100,F.far/C.goal*100)+'%'}
 function visuals(dt){
  clock+=dt;const t=clock;
  if(E.sm){E.stars.forEach((s,i)=>{tmp.position.copy(s.p);tmp.position.y+=Math.sin(t*2+i)*.08;tmp.rotation.set(0,t*2.4+i*.3,0);tmp.scale.setScalar(s.on?1:0);tmp.updateMatrix();E.sm.setMatrixAt(i,tmp.matrix)});E.sm.instanceMatrix.needsUpdate=true}
@@ -793,7 +894,7 @@ function step(dt){ /* 物理は1/60秒の固定きざみ */
 let lt=0,auto=true;
 function loop(t){if(auto){const dt=Math.min(.05,(t-lt)/1000||0);lt=t;step(dt);R.render(scene,cam)}requestAnimationFrame(loop)}
 window.__kami={S,F,I,E:()=>E,W:()=>W,PLANES,COURSES,sim,step,yawAt,setAuto:v=>auto=v,draw:()=>R.render(scene,cam),load(c,p,sd){S.course=c;S.plane=p;setPlane();buildWorld(COURSES[c]);mode='aim';setupRun(sd);reset()},launch,aim,menu,mode:()=>mode,setMode:m=>mode=m,port:()=>port,B:()=>B,aimAt,shop,A,lobby,fight,buildArena,walk,near,buildWorld};
-(document.fonts?Promise.race([document.fonts.load('40px "Yusei Magic"','0123456789m ゴール.,pt BOSS体力攻撃回分装備中なし投げる剣ショットガン炎の玉ビーム'+COURSES.map(c=>c.boss).join('')),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).catch(()=>{}).then(()=>{
+fontReady().then(()=>{
  setPlane();buildWorld(COURSES[S.course]);menu();$('load').remove();$('courses').children[S.course].scrollIntoView({block:'nearest',inline:'center'});requestAnimationFrame(loop)});
 }
 </script>
